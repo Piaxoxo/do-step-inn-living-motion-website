@@ -435,11 +435,6 @@ export default function App() {
             </p>
           </div>
         </div>
-        <p className="footer__note">
-          {sprache === "de"
-            ? "Der Hintergrundfilm ist ein prozeduraler Platzhalter."
-            : "The background film is a procedural placeholder."}
-        </p>
       </footer>
     </SpracheContext.Provider>
   );

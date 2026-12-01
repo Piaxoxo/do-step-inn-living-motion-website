@@ -705,14 +705,6 @@ section {
   text-decoration: underline;
 }
 
-.footer__note {
-  font-size: 0.8125rem;
-  color: var(--muted);
-  border-top: 1px solid rgba(25, 25, 25, 0.1);
-  padding-top: 1.5rem;
-  max-width: 74ch;
-}
-
 /* --- compact / touch ----------------------------------------------------- */
 
 @media (hover: none), (max-width: 860px) {
