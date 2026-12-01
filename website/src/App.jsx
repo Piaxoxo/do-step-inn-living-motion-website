@@ -92,7 +92,9 @@ export default function App() {
 
     const aufgeben = () => {
       clearInterval(takt);
+      clearInterval(warten);
       clearTimeout(frist);
+      clearTimeout(notbremse);
       setIbeFehlt(true);
       console.warn(
         "[Buchungsmaske] Skript geladen:", befund().geladen,
@@ -109,15 +111,39 @@ export default function App() {
       if (maske?.querySelector(".ibe-load-error")) return aufgeben();
       if (!laeuft()) return;
       clearInterval(takt);
+      clearInterval(warten);
       clearTimeout(frist);
+      clearTimeout(notbremse);
       setIbeFehlt(false);
     }, 300);
 
-    const frist = setTimeout(() => {
-      if (!abgebrochen && !laeuft()) aufgeben();
-    }, 12000);
+    // Keine feste Uhr: das Skript des Anbieters ist 4 MB gross und braucht auf
+    // Mobilfunk gut und gerne zwanzig Sekunden. Eine Frist, die davor ablaeuft,
+    // raeumt den Abschnitt weg, bevor Angular ueberhaupt starten konnte -- die
+    // Maske waere am Handy nie zu sehen. Gewartet wird deshalb, bis das Skript
+    // geladen ist, und erst danach laeuft die kurze Frist fuer das Zeichnen.
+    let frist = null;
+    const warten = setInterval(() => {
+      if (abgebrochen || frist) return clearInterval(warten);
+      if (!befund().geladen) return;
+      clearInterval(warten);
+      frist = setTimeout(() => {
+        if (!abgebrochen && !laeuft()) aufgeben();
+      }, 8000);
+    }, 500);
 
-    return () => { abgebrochen = true; clearInterval(takt); clearTimeout(frist); };
+    // Letzte Grenze, falls das Skript gar nicht ankommt.
+    const notbremse = setTimeout(() => {
+      if (!abgebrochen && !laeuft()) aufgeben();
+    }, 45000);
+
+    return () => {
+      abgebrochen = true;
+      clearInterval(takt);
+      clearInterval(warten);
+      clearTimeout(frist);
+      clearTimeout(notbremse);
+    };
   }, []);
   const istHome = pfad === "/";
   const ui = UI[sprache];
@@ -142,8 +168,11 @@ export default function App() {
       </div>
       <div className="cursor" data-cursor aria-hidden="true" />
 
+      {/* preload="none": am Handy wird der Film nie gezeigt, lud aber trotzdem
+          967 KB Mobilfunkdaten herunter. Geladen wird er erst dort, wo er auch
+          laeuft -- setupVideoScrub ruft dafuer load() auf. */}
       <video ref={videoRef} id="bgv" className="bg-video" poster="/img/hero-room.jpg"
-             muted playsInline preload="auto" aria-hidden="true" tabIndex={-1}>
+             muted playsInline preload="none" aria-hidden="true" tabIndex={-1}>
         <source src="/bg.webm" type="video/webm" />
         <source src="/bg.mp4" type="video/mp4" />
       </video>

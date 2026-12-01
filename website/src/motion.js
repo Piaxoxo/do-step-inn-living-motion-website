@@ -75,6 +75,12 @@ function setupVideoScrub(video) {
   video.pause();
   video.currentTime = 0;
   messen();
+  // Das Element traegt preload="none", damit es am Handy keine Daten zieht.
+  // Hier laeuft der Film, also muss er jetzt angefordert werden.
+  if (video.preload === "none") {
+    video.preload = "auto";
+    video.load();
+  }
 
   // Bewusst am Ticker statt an einer ScrollTrigger-Strecke: die gepinnte
   // Galerie schiebt Hoehe in die Seite, und jede Trigger-Strecke, die wir

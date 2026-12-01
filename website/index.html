@@ -42,8 +42,14 @@
     <!-- onload/onerror statt Resource-Timing: bei fremden Hosts meldet die
          Zeitmessung ohne Timing-Allow-Origin immer 0 Bytes, ein geglueckter
          Abruf sieht dort also aus wie ein gescheiterter. -->
+    <!-- defer ist hier nicht Kosmetik: ohne das laeuft dieses 4-MB-Skript
+         synchron, und unser eigenes Bundle ist ein Modul-Skript, das danach
+         drankommt. Die Seite erschien am Handy erst nach 6,5 Sekunden. Mit
+         defer laedt es parallel, fuehrt aber nach unserem Bundle aus -- und
+         Angular findet sein Element trotzdem, weil es im HTML steht. -->
     <script
       type="text/javascript"
+      defer
       src="https://ibe.uphotel.agency/ibe.min.js"
       onload="window.__IBE_SKRIPT = true"
       onerror="window.__IBE_SKRIPT = false"
