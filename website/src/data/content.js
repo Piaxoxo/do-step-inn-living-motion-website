@@ -226,12 +226,12 @@ export const STANDORTE = [
       en: "Do Step Inn Hotel Meidling is a 3 min walking distance from Wien-Meidling train station where you find a direct connection to the airport (via train); the railway; the underground line U6 and several bus and tram stops. This location is situated in close proximity to a variety of shopping options and located just opposite of the Europlaza.",
     },
     zusatz: {
-      de: "Meidling bietet viele Standard Zimmer mit Hochbett sowie zahlreiche Premium Zimmer mit eigenem Bad. Alle Zimmer haben Zugang zur Gemeinschaftsküche und sind mit eigenem Kühlschrank ausgestattet. Die Zimmergrößen reichen vom Einzelzimmer bis zu maximal fünf Personen pro Langzeitzimmer.",
-      en: "Do Step Inn Meidling offers a great number of standard rooms with additional loft beds as well as countless premium rooms with private bathroom facilities. All our rooms get access to public kitchen facilities and are equipped with a personal small fridge in each room. Our room sizes vary from single rooms up to a maximum of 5 people per long term room.",
+      de: "Meidling bietet viele Standard Zimmer mit Hochbett sowie zahlreiche Premium Zimmer mit eigenem Bad. Alle Zimmer haben Zugang zur Gemeinschaftsküche und sind mit eigenem Kühlschrank ausgestattet. Für Gruppen und Firmen gibt es Speziallösungen.",
+      en: "Do Step Inn Meidling offers a great number of standard rooms with additional loft beds as well as countless premium rooms with private bathroom facilities. All our rooms get access to public kitchen facilities and are equipped with a personal small fridge in each room. For groups and companies we arrange tailored solutions.",
     },
     merkmale: {
-      de: ["Gegenüber der Europlaza", "Gemeinschaftsküche", "Standard mit Hochbett & Premium", "Bis 5 Personen pro Zimmer"],
-      en: ["Opposite Europlaza", "Shared kitchen", "Standard with loft bed & premium", "Up to 5 people per room"],
+      de: ["Gegenüber der Europlaza", "Gemeinschaftsküche", "Standard mit Hochbett & Premium", "Speziallösungen für Gruppen und Firmen"],
+      en: ["Opposite Europlaza", "Shared kitchen", "Standard with loft bed & premium", "Tailored solutions for groups and companies"],
     },
   },
   {
