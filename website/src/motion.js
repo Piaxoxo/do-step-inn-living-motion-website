@@ -85,7 +85,18 @@ function setupVideoScrub(video) {
   window.addEventListener("resize", messen);
   video.addEventListener("loadedmetadata", updateVideo);
 
+  // Die Seite kann auch ohne Fenstergroessenaenderung kuerzer oder laenger
+  // werden -- etwa wenn ein ganzer Abschnitt entfaellt. Ohne diese Beobachtung
+  // rechnet der Film weiter mit der alten Hoehe und bleibt vor dem Seitenende
+  // stehen.
+  const beobachter = new ResizeObserver(() => {
+    messen();
+    ScrollTrigger.refresh();
+  });
+  beobachter.observe(document.body);
+
   return () => {
+    beobachter.disconnect();
     gsap.ticker.remove(updateVideo);
     ScrollTrigger.removeEventListener("refresh", messen);
     window.removeEventListener("resize", messen);

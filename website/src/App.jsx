@@ -43,6 +43,16 @@ function AnfrageLink({ sprache, ui, variant = "primary", label, betreff, text })
   );
 }
 
+/**
+ * Die Abschnittsnummern stehen nicht mehr im Text, sondern werden hier
+ * vergeben. Sonst entsteht eine Luecke, sobald ein Abschnitt entfaellt -- und
+ * beim Einschieben eines neuen hatte ich die Nummern schon einmal doppelt.
+ */
+const ABSCHNITTSFOLGE = [
+  "pin", "vorteile", "zimmer", "buchen", "preise",
+  "standorte", "innsider", "firmen", "konditionen", "kontakt",
+];
+
 export default function App() {
   const videoRef = useRef(null);
   const maskeRef = useRef(null);
@@ -50,10 +60,6 @@ export default function App() {
   // Die Buchungsmaske gehoert einem fremden Server. Laedt sein Skript nicht,
   // bliebe hier sonst ein leeres Loch statt eines Wegs zur Buchung.
   const [ibeFehlt, setIbeFehlt] = useState(false);
-  // Warum sie fehlt, nicht nur dass sie fehlt: der Unterschied zwischen
-  // "Skript kam nie an" und "Skript kam an, meldet aber kein Element" ist der
-  // Unterschied zwischen einem Netzproblem und einem falschen Elementnamen.
-  const [ibeGrund, setIbeGrund] = useState(null);
   const [pfad, gehe] = useRoute();
 
   useEffect(() => {
@@ -84,32 +90,44 @@ export default function App() {
     // "noch unterwegs" und zaehlt hier als nicht geladen.
     const befund = () => ({ geladen: window.__IBE_SKRIPT === true });
 
+    const aufgeben = () => {
+      clearInterval(takt);
+      clearTimeout(frist);
+      setIbeFehlt(true);
+      console.warn(
+        "[Buchungsmaske] Skript geladen:", befund().geladen,
+        "| <ibe-up> vorhanden:", Boolean(maske),
+        "| Fehlerbox des Anbieters:", Boolean(maske?.querySelector(".ibe-load-error")),
+        "| Quelle:", quelle,
+      );
+    };
+
     const takt = setInterval(() => {
-      if (abgebrochen || !laeuft()) return;
+      if (abgebrochen) return;
+      // Die Fehlerbox ist ein endgueltiges Nein -- darauf zwoelf Sekunden zu
+      // warten hiesse, den Abschnitt so lange leer stehen zu lassen.
+      if (maske?.querySelector(".ibe-load-error")) return aufgeben();
+      if (!laeuft()) return;
       clearInterval(takt);
       clearTimeout(frist);
       setIbeFehlt(false);
-      setIbeGrund(null);
     }, 300);
 
     const frist = setTimeout(() => {
-      if (abgebrochen || laeuft()) return;
-      clearInterval(takt);
-      const b = befund();
-      setIbeGrund(b.geladen ? "kein-element" : "kein-skript");
-      setIbeFehlt(true);
-      console.warn(
-        "[Buchungsmaske] Skript geladen:", b.geladen,
-        "| <ibe-up> vorhanden:", Boolean(maske),
-        "| hineingerendert:", laeuft(),
-        "| Quelle:", quelle,
-      );
+      if (!abgebrochen && !laeuft()) aufgeben();
     }, 12000);
 
     return () => { abgebrochen = true; clearInterval(takt); clearTimeout(frist); };
   }, []);
   const istHome = pfad === "/";
   const ui = UI[sprache];
+  // Faellt die Buchung weg, ruecken alle folgenden Nummern auf.
+  const sichtbareAbschnitte = ABSCHNITTSFOLGE.filter((k) => k !== "buchen" || !ibeFehlt);
+  const nummer = (schluessel) => {
+    const i = sichtbareAbschnitte.indexOf(schluessel);
+    return i < 0 ? "" : `${String(i + 1).padStart(2, "0")} — `;
+  };
+  const beschriftung = (schluessel) => nummer(schluessel) + ui[`${schluessel}Label`];
   const t = (w) => uebersetze(w, sprache);
 
   useEffect(() => initMotion({ video: videoRef.current, film: istHome }), [pfad, istHome]);
@@ -137,7 +155,9 @@ export default function App() {
         <Link className="nav__logo" to="/" gehe={gehe}>Do Step Inn <em>Living</em></Link>
         <nav className="nav__links" aria-label={sprache === "de" ? "Abschnitte" : "Sections"}>
           {istHome
-            ? ui.nav.map(([label, href]) => (
+            ? ui.nav
+                .filter(([, href]) => href !== "#buchen" || !ibeFehlt)
+                .map(([label, href]) => (
                 <a
                   key={href}
                   href={href}
@@ -185,7 +205,7 @@ export default function App() {
 
         <section id="wohnen" className="stay" data-pin-section>
           <div className="stay__pin">
-            <p className="label">{ui.pinLabel}</p>
+            <p className="label">{beschriftung("pin")}</p>
             <p className="stay__lines">
               {ui.pinZeilen.map((w, i) => (
                 <span className="stay-word" key={i}>{w}{" "}</span>
@@ -196,7 +216,7 @@ export default function App() {
 
         <section id="vorteile" className="produkte">
           <div className="section__head" data-reveal>
-            <p className="label">{ui.vorteileLabel}</p>
+            <p className="label">{beschriftung("vorteile")}</p>
             <h2 data-maske>{ui.vorteileTitel}</h2>
             <p className="lede">{ui.vorteileText}</p>
           </div>
@@ -215,7 +235,7 @@ export default function App() {
 
         <section id="zimmer" className="zimmertypen">
           <div className="section__head" data-reveal>
-            <p className="label">{ui.zimmerLabel}</p>
+            <p className="label">{beschriftung("zimmer")}</p>
             <h2 data-maske>{ui.zimmerTitel}</h2>
             <p className="lede">{ui.zimmerText}</p>
           </div>
@@ -254,34 +274,25 @@ export default function App() {
           </div>
         </section>
 
-        <section id="buchen" className="buchen">
-          <div className="section__head" data-reveal>
-            <p className="label">{ui.buchenLabel}</p>
-            <h2 data-maske>{ui.buchenTitel}</h2>
-            <p className="lede">{t(IBE.hinweis)}</p>
-          </div>
-          {/* Die Maske ist ein Web Component des Anbieters. Der key haengt an
-              der Sprache, damit sie beim Umschalten neu aufgebaut wird -- ein
-              blosses Attribut-Update greift sie nicht auf. */}
-          <div className="buchen__maske" data-reveal>
-            <div className="buchen__ziel" ref={maskeRef} />
-            {ibeFehlt && (
-              <div className="buchen__ersatz">
-                <p className="muted">{t(IBE.ersatz)}</p>
-                {ibeGrund && <p className="buchen__befund">{t(IBE.befund[ibeGrund])}</p>}
-                <AnfrageLink
-                  sprache={sprache}
-                  ui={ui}
-                  label={sprache === "de" ? "Anfrage schreiben" : "Send an enquiry"}
-                />
-              </div>
-            )}
-          </div>
-        </section>
+        {!ibeFehlt && (
+          <section id="buchen" className="buchen">
+            <div className="section__head" data-reveal>
+              <p className="label">{beschriftung("buchen")}</p>
+              <h2 data-maske>{ui.buchenTitel}</h2>
+              <p className="lede">{t(IBE.hinweis)}</p>
+            </div>
+            {/* Hier landet die Angular-Anwendung des Anbieters. Sie steht bis
+                zum Mounten in index.html; React rendert in diesen Behaelter
+                nie Kinder, damit der fremde Knoten unangetastet bleibt. */}
+            <div className="buchen__maske" data-reveal>
+              <div className="buchen__ziel" ref={maskeRef} />
+            </div>
+          </section>
+        )}
 
         <section id="preise" className="preise">
           <div className="section__head" data-reveal>
-            <p className="label">{ui.preiseLabel}</p>
+            <p className="label">{beschriftung("preise")}</p>
             <h2 data-maske>{ui.preiseTitel}</h2>
             <p className="lede">{ui.preiseText}</p>
           </div>
@@ -298,7 +309,7 @@ export default function App() {
 
         <section id="standorte" className="standorte">
           <div className="section__head" data-reveal>
-            <p className="label">{ui.standorteLabel}</p>
+            <p className="label">{beschriftung("standorte")}</p>
             <h2 data-maske>{ui.standorteTitel}</h2>
             <p className="lede">{ui.standorteText}</p>
           </div>
@@ -323,7 +334,7 @@ export default function App() {
 
         <section id="innsider" className="innsider">
           <div className="section__head" data-reveal>
-            <p className="label">{ui.innsiderLabel}</p>
+            <p className="label">{beschriftung("innsider")}</p>
             <h2 data-maske>{ui.innsiderTitel}</h2>
             <p className="lede">{t(INNSIDER.text)}</p>
             <ul className="ticks ticks--tight">
@@ -344,7 +355,7 @@ export default function App() {
 
         <section id="firmen" className="business">
           <div className="business__body" data-reveal>
-            <p className="label">{ui.firmenLabel}</p>
+            <p className="label">{beschriftung("firmen")}</p>
             <h2 data-maske>{ui.firmenTitel}</h2>
             <p className="lede">{ui.firmenText}</p>
             <ul className="ticks">
@@ -361,7 +372,7 @@ export default function App() {
             />
           </div>
           <div className="panel note" data-reveal data-tiefe="2">
-            <p className="label">{ui.konditionenLabel}</p>
+            <p className="label">{beschriftung("konditionen")}</p>
             <dl className="fakten fakten--eng">
               {KONDITIONEN.map((k) => (
                 <div key={t(k.frage)}>
@@ -375,7 +386,7 @@ export default function App() {
 
         <section id="kontakt" className="cta">
           <div data-reveal>
-            <p className="label">{ui.kontaktLabel}</p>
+            <p className="label">{beschriftung("kontakt")}</p>
             <h2 data-maske>{ui.kontaktTitel}</h2>
             <p className="lede">{ui.kontaktText}</p>
           </div>
@@ -403,7 +414,7 @@ export default function App() {
         <p className="footer__claim">{ui.claim}</p>
         <div className="footer__cols">
           <div>
-            <p className="label">{ui.kontaktLabel.split("—").pop().trim()}</p>
+            <p className="label">{ui.kontaktLabel}</p>
             <p>
               <a href={anfrageHref("Anfrage", "")}>{KONTAKT.email}</a><br />
               <a href={KONTAKT.telefonHref}>{KONTAKT.telefon}</a><br />
@@ -426,8 +437,8 @@ export default function App() {
         </div>
         <p className="footer__note">
           {sprache === "de"
-            ? "Vorschau-Build. Impressum und Datenschutzerklärung stehen als Entwurf bereit und gehören vor einer Veröffentlichung juristisch geprüft; die AGB müssen vom Betreiber kommen. Die Raumbilder und der Hintergrundfilm sind prozedurale Platzhalter — die Fotos im InnSider-Abschnitt sind echt."
-            : "Preview build. The legal notice and privacy policy are drafts and need legal review before publication; the terms must come from the operator. The room images and the background film are procedural placeholders — the photos in the InnSider section are real."}
+            ? "Der Hintergrundfilm ist ein prozeduraler Platzhalter."
+            : "The background film is a procedural placeholder."}
         </p>
       </footer>
     </SpracheContext.Provider>

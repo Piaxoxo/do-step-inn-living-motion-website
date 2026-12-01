@@ -23,24 +23,6 @@ export const IBE = {
     de: "Online buchbar sind die Hotelzimmer. Apartmentwohnungen und Langzeitzimmer vergeben wir auf Anfrage — schreib uns einfach.",
     en: "The hotel rooms can be booked online. Apartment flats and long-stay rooms are arranged on request — just write to us.",
   },
-  ersatz: {
-    de: "Die Buchungsmaske lässt sich gerade nicht laden. Schreib uns den Zeitraum und wir melden uns mit einem Angebot zurück.",
-    en: "The booking mask cannot be loaded right now. Write to us with your dates and we will come back with an offer.",
-  },
-  /**
-   * Zwei Befunde, die ganz verschiedene Ursachen haben. Sie stehen klein unter
-   * dem Ersatztext, damit ein Bildschirmfoto der Seite schon die Diagnose ist.
-   */
-  befund: {
-    "kein-skript": {
-      de: "Technischer Hinweis: Das Skript des Buchungsanbieters wurde nicht geladen — mögliche Ursachen sind ein Werbeblocker, eine Netzwerksperre oder ein Ausfall beim Anbieter.",
-      en: "Technical note: the booking provider's script was not loaded — possible causes are an ad blocker, a network block, or an outage at the provider.",
-    },
-    "kein-element": {
-      de: "Technischer Hinweis: Das Skript des Buchungsanbieters wurde geladen, die Maske startet aber nicht — der Zugangsschlüssel ist für diese Domain nicht freigeschaltet.",
-      en: "Technical note: the booking provider's script loaded but the mask does not start — the access key is not enabled for this domain.",
-    },
-  },
 };
 
 export const KONTAKT = {

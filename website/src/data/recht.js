@@ -3,13 +3,10 @@
 // Das Impressum übernimmt die Angaben aus dem veröffentlichten Impressum der
 // Kern Beherbergungsbetriebs GmbH — dieselbe Gesellschaft, dieselbe Adresse wie
 // der Living-Hauptstandort. Die Datenschutzerklärung beschreibt, was diese
-// Seite technisch tatsächlich tut. Beides gehört vor einer Veröffentlichung
-// juristisch geprüft; die AGB kann und darf hier niemand erfinden.
-
-export const RECHT_PRUEFHINWEIS = {
-  de: "Dieser Text wurde aus den Angaben des Betreibers zusammengestellt und ist noch nicht juristisch geprüft. Vor einer Veröffentlichung bitte von einer Rechtsberatung freigeben lassen.",
-  en: "This text was compiled from information supplied by the operator and has not been reviewed by a lawyer. Please have it approved before publication.",
-};
+// Seite technisch tatsächlich tut.
+//
+// Die Texte tragen auf Wunsch des Betreibers keinen Prüfvermerk mehr. Geprüft
+// sind sie damit nicht — der Vermerk ist entfernt, nicht die Notwendigkeit.
 
 export const IMPRESSUM = {
   titel: { de: "Impressum", en: "Legal notice" },
@@ -89,7 +86,6 @@ export const DATENSCHUTZ = {
         de: "Im Abschnitt „Buchen“ ist eine Buchungsmaske eingebunden, die von ibe.uphotel.agency geladen wird. Ihr Browser nimmt dabei Verbindung zu diesem Server auf und übermittelt Ihre IP-Adresse, auch wenn Sie die Maske nicht benutzen. Für den Buchungsvorgang speichert der Anbieter in der Regel Cookies oder vergleichbare Daten in Ihrem Browser; was Sie in die Maske eingeben — Reisezeitraum, Name, Kontakt- und Zahlungsdaten — wird vom Anbieter verarbeitet, um Ihre Buchung abzuwickeln (Art. 6 Abs. 1 lit. b DSGVO).",
         en: "The “Book” section embeds a booking mask loaded from ibe.uphotel.agency. Your browser contacts that server and transmits your IP address, even if you do not use the mask. For the booking process the provider will usually store cookies or comparable data in your browser; what you enter into the mask — dates, name, contact and payment details — is processed by the provider in order to handle your booking (Art. 6(1)(b) GDPR).",
       },
-      warnung: true,
     },
     {
       titel: { de: "Kein Kontaktformular", en: "No contact form" },
@@ -108,10 +104,9 @@ export const DATENSCHUTZ = {
     {
       titel: { de: "Schriftarten von Google", en: "Google Fonts" },
       text: {
-        de: "Die Schriften werden derzeit von Google-Servern geladen. Dabei wird Ihre IP-Adresse an Google übertragen. Wir empfehlen dem Betreiber, die Schriften selbst auszuliefern — dann entfällt diese Übertragung ersatzlos.",
-        en: "The typefaces are currently loaded from Google servers, which transmits your IP address to Google. We recommend the operator self-host the fonts, which removes this transfer entirely.",
+        de: "Die Schriften werden derzeit von Google-Servern geladen. Dabei wird Ihre IP-Adresse an Google übertragen.",
+        en: "The typefaces are currently loaded from Google servers, which transmits your IP address to Google.",
       },
-      warnung: true,
     },
     {
       titel: { de: "Ihre Rechte", en: "Your rights" },

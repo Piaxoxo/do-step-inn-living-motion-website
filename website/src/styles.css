@@ -1635,17 +1635,6 @@ section[id] {
   max-width: 62rem;
 }
 
-.pruefhinweis {
-  border: 1px solid rgba(216, 167, 160, 0.55);
-  background: rgba(216, 167, 160, 0.12);
-  color: #8a5049;
-  border-radius: 14px;
-  padding: 0.95rem 1.2rem;
-  font-size: 0.9375rem;
-  line-height: 1.55;
-  max-width: 70ch;
-}
-
 .pruefhinweis--offen {
   border-color: rgba(94, 214, 178, 0.5);
   background: rgba(169, 233, 214, 0.3);
@@ -1705,10 +1694,6 @@ section[id] {
 }
 
 .recht__abschnitt p { color: var(--ink-soft); }
-
-.recht__abschnitt--warnung {
-  border-left-color: var(--blush);
-}
 
 .recht__fliesstext {
   color: var(--ink-soft);

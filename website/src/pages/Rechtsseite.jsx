@@ -1,21 +1,11 @@
 import { useT, useSprache } from "../i18n.js";
-import { RECHT_PRUEFHINWEIS, IMPRESSUM, DATENSCHUTZ, AGB } from "../data/recht.js";
-
-function Pruefhinweis() {
-  const t = useT();
-  return (
-    <p className="pruefhinweis" role="note">
-      {t(RECHT_PRUEFHINWEIS)}
-    </p>
-  );
-}
+import { IMPRESSUM, DATENSCHUTZ, AGB } from "../data/recht.js";
 
 function Impressum() {
   const t = useT();
   return (
     <>
       <p className="lede">{t(IMPRESSUM.intro)}</p>
-      <Pruefhinweis />
       <div className="recht__bloecke">
         {IMPRESSUM.bloecke.map((b, i) => (
           <section className="recht__block panel" key={i} data-reveal data-kippen="4" data-tiefe={String((i % 3) + 1)}>
@@ -41,11 +31,10 @@ function Datenschutz() {
   return (
     <>
       <p className="lede">{t(DATENSCHUTZ.intro)}</p>
-      <Pruefhinweis />
       <div className="recht__abschnitte">
         {DATENSCHUTZ.abschnitte.map((a, i) => (
           <section
-            className={`recht__abschnitt ${a.warnung ? "recht__abschnitt--warnung" : ""}`}
+            className="recht__abschnitt"
             key={i}
             data-reveal
           >
@@ -69,7 +58,6 @@ function Agb() {
   return (
     <>
       <p className="lede">{t(AGB.intro)}</p>
-      <Pruefhinweis />
       <p className="pruefhinweis pruefhinweis--offen" role="note">
         {sprache === "de"
           ? `${offeneAnzahl} Stellen sind bewusst offen: Fristen, Beträge und die Rechtswahl sind unternehmerische Entscheidungen. Sie stehen im Text markiert, statt als erfundene Zahl.`
