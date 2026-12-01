@@ -180,8 +180,8 @@ export const AGB = {
       titel: { de: "Leistungen", en: "Services" },
       absaetze: [
         { text: {
-          de: "Wir stellen die vereinbarte Unterkunft möbliert und bezugsfertig zur Verfügung. Zur Ausstattung gehören je nach Kategorie eigenes oder geteiltes Bad, TV, Kühlschrank, Geschirr und Besteck sowie WLAN. Handtücher und Bettwäsche sind im Preis enthalten.",
-          en: "We provide the agreed accommodation furnished and ready to move into. Depending on the category, this includes a private or shared bathroom, a TV, a fridge, plates and cutlery, and WiFi. Towels and linen are included in the price." } },
+          de: "Wir stellen die vereinbarte Unterkunft möbliert und bezugsfertig zur Verfügung. Zur Ausstattung gehören je nach Kategorie eigenes oder geteiltes Bad, TV und Kühlschrank sowie WLAN. Handtücher und Bettwäsche sind im Preis enthalten.",
+          en: "We provide the agreed accommodation furnished and ready to move into. Depending on the category, this includes a private or shared bathroom, a TV, a fridge and WiFi. Towels and linen are included in the price." } },
         { text: {
           de: "Bei Wochen- und Monatsaufenthalten ist wöchentlich eine Reinigung inklusive Bettwäschewechsel enthalten. Bei kürzeren Aufenthalten füllen wir täglich Toilettenpapier auf, entleeren den Abfall und wechseln auf Wunsch die Handtücher.",
           en: "Weekly and monthly stays include one clean per week with a change of linen. On shorter stays we restock toilet paper daily, empty the bins and change towels on request." } },

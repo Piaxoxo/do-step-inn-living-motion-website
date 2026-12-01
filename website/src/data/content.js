@@ -86,8 +86,8 @@ export const ZIMMERTYPEN = [
     name: { de: "Standard Zimmer", en: "Standard room" },
     kern: { de: "Geteiltes Bad", en: "Shared bathroom" },
     text: {
-      de: "Als Einzel-, Doppel- oder Zweibettzimmer verfügbar. Mit Mini-Kühlschrank, Geschirr und Besteck, TV und WLAN. Dusche und WC liegen außerhalb des Zimmers und werden geteilt.",
-      en: "Available as a single, double- or twin room; equipped with mini fridge, plates and cutlery, TV and WiFi; shared shower and toilet facilities outside",
+      de: "Als Einzel-, Doppel- oder Zweibettzimmer verfügbar. Mit Mini-Kühlschrank, TV und WLAN. Dusche und WC liegen außerhalb des Zimmers und werden geteilt.",
+      en: "Available as a single, double- or twin room; equipped with mini fridge, TV and WiFi; shared shower and toilet facilities outside",
     },
   },
   {
@@ -96,8 +96,8 @@ export const ZIMMERTYPEN = [
     name: { de: "Standard Zimmer mit Hochbett", en: "Standard room with additional loft bed" },
     kern: { de: "Platz für eine Person mehr", en: "Room for one more" },
     text: {
-      de: "Als Einzel-, Doppel- oder Zweibettzimmer mit zusätzlichem Hochbett. Mit Mini-Kühlschrank, Geschirr und Besteck, TV und WLAN. Dusche und WC liegen außerhalb und werden geteilt.",
-      en: "Available as a single, double- or twin room with an additional loft bed; equipped with mini fridge, plates and cutlery, TV and WiFi; shared shower and toilet facilities outside",
+      de: "Als Einzel-, Doppel- oder Zweibettzimmer mit zusätzlichem Hochbett. Mit Mini-Kühlschrank, TV und WLAN. Dusche und WC liegen außerhalb und werden geteilt.",
+      en: "Available as a single, double- or twin room with an additional loft bed; equipped with mini fridge, TV and WiFi; shared shower and toilet facilities outside",
     },
   },
   {
@@ -106,8 +106,8 @@ export const ZIMMERTYPEN = [
     name: { de: "Premium Zimmer", en: "Premium room" },
     kern: { de: "Eigenes Bad", en: "Private bathroom" },
     text: {
-      de: "Als Einzel-, Doppel- oder Zweibettzimmer mit eigener Dusche und eigenem WC. Mit Mini-Kühlschrank, Geschirr und Besteck, TV und WLAN.",
-      en: "Available as a single, double- or twin room; with private shower/toilet facilities, equipped with mini fridge, plates and cutlery, TV and WiFi",
+      de: "Als Einzel-, Doppel- oder Zweibettzimmer mit eigener Dusche und eigenem WC. Mit Mini-Kühlschrank, TV und WLAN.",
+      en: "Available as a single, double- or twin room; with private shower/toilet facilities, equipped with mini fridge, TV and WiFi",
     },
   },
   {
@@ -226,8 +226,8 @@ export const STANDORTE = [
       en: "Do Step Inn Hotel Meidling is a 3 min walking distance from Wien-Meidling train station where you find a direct connection to the airport (via train); the railway; the underground line U6 and several bus and tram stops. This location is situated in close proximity to a variety of shopping options and located just opposite of the Europlaza.",
     },
     zusatz: {
-      de: "Meidling bietet viele Standard Zimmer mit Hochbett sowie zahlreiche Premium Zimmer mit eigenem Bad. Alle Zimmer haben Zugang zur Gemeinschaftsküche und sind mit eigenem Kühlschrank, Geschirr und Besteck ausgestattet. Die Zimmergrößen reichen vom Einzelzimmer bis zu maximal fünf Personen pro Langzeitzimmer.",
-      en: "Do Step Inn Meidling offers a great number of standard rooms with additional loft beds as well as countless premium rooms with private bathroom facilities. All our rooms get access to public kitchen facilities and are equipped with a personal small fridge, plates and cutlery in each room. Our room sizes vary from single rooms up to a maximum of 5 people per long term room.",
+      de: "Meidling bietet viele Standard Zimmer mit Hochbett sowie zahlreiche Premium Zimmer mit eigenem Bad. Alle Zimmer haben Zugang zur Gemeinschaftsküche und sind mit eigenem Kühlschrank ausgestattet. Die Zimmergrößen reichen vom Einzelzimmer bis zu maximal fünf Personen pro Langzeitzimmer.",
+      en: "Do Step Inn Meidling offers a great number of standard rooms with additional loft beds as well as countless premium rooms with private bathroom facilities. All our rooms get access to public kitchen facilities and are equipped with a personal small fridge in each room. Our room sizes vary from single rooms up to a maximum of 5 people per long term room.",
     },
     merkmale: {
       de: ["Gegenüber der Europlaza", "Gemeinschaftsküche", "Standard mit Hochbett & Premium", "Bis 5 Personen pro Zimmer"],
@@ -246,8 +246,8 @@ export const STANDORTE = [
       en: "Do Step Inn Central is located opposite of Wien Hauptbahnhof, the central train station, where you find a direct connection to the airport, the railway, underground line U1 and multiple tram stops. It is also located within a 10 minutes walking distance to Belvedere castle, one Vienna's most popular attractions.",
     },
     zusatz: {
-      de: "Am Südtiroler Platz gibt es eine frisch renovierte Wohnung mit drei Mini-Apartment-Doppelzimmern. Alle drei haben ein eigenes Bad, TV, Kühlschrank sowie Geschirr und Besteck; die Küche teilen sich die drei Zimmer.",
-      en: "At Südtiroler Platz we offer a newly renovated flat with a total of 3 mini apartment double rooms. All 3 double rooms are equipped with a private bathroom, a TV, a small fridge as well as plates and cutlery and able to access a mutual kitchen shared between the 3 rooms.",
+      de: "Am Südtiroler Platz gibt es eine frisch renovierte Wohnung mit drei Mini-Apartment-Doppelzimmern. Alle drei haben ein eigenes Bad, TV und Kühlschrank; die Küche teilen sich die drei Zimmer.",
+      en: "At Südtiroler Platz we offer a newly renovated flat with a total of 3 mini apartment double rooms. All 3 double rooms are equipped with a private bathroom, a TV and a small fridge, and able to access a mutual kitchen shared between the 3 rooms.",
     },
     merkmale: {
       de: ["Frisch renoviert", "3 Mini-Apartment-Doppelzimmer", "Eigenes Bad je Zimmer", "10 Minuten zum Belvedere"],
@@ -266,8 +266,8 @@ export const STANDORTE = [
       en: "Our apartments in Kollergasse are located in close proximity of Wien Mitte station, where you find a direct connection to the airport, the railway, underground line U3 and U4 and tram as well as a large shopping mall.",
     },
     zusatz: {
-      de: "In der Kollergasse gibt es eine moderne Wohnung mit mehreren Standard Zimmern mit Hochbett. Alle Zimmer haben TV, Kühlschrank sowie Geschirr und Besteck; Küche, Bad und WC werden geteilt.",
-      en: "In Kollergasse we offer a modern flat with several standard rooms with additional loft bed. All rooms are equipped with a TV, a small fridge as well as plates and cutlery and are able to access a mutual kitchen as well as shared bathroom and toilet facilities.",
+      de: "In der Kollergasse gibt es eine moderne Wohnung mit mehreren Standard Zimmern mit Hochbett. Alle Zimmer haben TV und Kühlschrank; Küche, Bad und WC werden geteilt.",
+      en: "In Kollergasse we offer a modern flat with several standard rooms with additional loft bed. All rooms are equipped with a TV and a small fridge and are able to access a mutual kitchen as well as shared bathroom and toilet facilities.",
     },
     merkmale: {
       de: ["Moderne Wohnung", "Standard Zimmer mit Hochbett", "Geteilte Küche & Bad", "U3 und U4"],
@@ -282,7 +282,7 @@ export const VORTEILE = {
     "Fixe Monatsmiete, ohne Zusatzkosten für Strom oder Instandhaltung",
     "Einzug ohne Kaution",
     "Zimmer in allen Größen und für jedes Budget, mit oder ohne eigenes Bad",
-    "Jedes Zimmer mit TV, Geschirr, Besteck und Kühlschrank, dazu Gemeinschaftsküche und kostenloses WLAN",
+    "Jedes Zimmer mit TV und Kühlschrank, dazu die Möglichkeit zur Mitbenutzung der Gemeinschaftsküche und kostenloses WLAN",
     "Als Hotel sind wir bei technischen Problemen und Instandhaltung immer ansprechbar",
     "Zentrale Standorte in ganz Wien, alle bestens an die Öffis und die Bahnhöfe angebunden",
   ],
@@ -298,6 +298,7 @@ export const VORTEILE = {
 
 export const ZIELGRUPPEN = {
   de: [
+    "Alle, die komfortabel und preiswert in Wien sein wollen",
     "Alle, die längerfristig eine Unterkunft suchen",
     "Studierende jeden Alters",
     "Pendelnde und Arbeitssuchende ohne festen Wohnsitz in Wien",
@@ -305,6 +306,7 @@ export const ZIELGRUPPEN = {
     "Unternehmen, die Mitarbeitende längerfristig unterbringen",
   ],
   en: [
+    "Everyone who wants to stay in Vienna comfortably and affordably",
     "All individuals looking for long term accommodation",
     "Students of all ages",
     "Migrant workers and job hunters without permanent residency",
@@ -331,8 +333,8 @@ export const GEMEINSCHAFT_BILDER = [
 ];
 
 export const AUSSTATTUNG_TEXT = {
-  de: "Alle Unterkünfte sind sauber, modern und voll möbliert. Ob mit oder ohne eigenes Bad — jedes Zimmer hat TV, Kühlschrank, Geschirr und Besteck. Dazu kommen die Gemeinschaftsküche und kostenloses WLAN. Handtücher und Bettwäsche sind im Preis enthalten, ebenso die wöchentliche Reinigung der Gemeinschaftsflächen. Die Reinigung des eigenen Zimmers durch unser Personal lässt sich gegen Aufpreis dazubuchen.",
-  en: "All our accommodations are clean, modern and fully furnished. No matter if you choose a room with or without private bathroom, all rooms will be equipped with their own TV, fridge, plates and cutlery. You will also have access to common kitchen facilities and be able to use our free WiFi. Towels and linen are included in the price, so is a weekly cleaning of the common areas. Cleaning of your long-term room by our staff can be arranged for an additional fee.",
+  de: "Alle Unterkünfte sind sauber, modern und voll möbliert. Ob mit oder ohne eigenes Bad — jedes Zimmer hat TV und Kühlschrank, dazu die Möglichkeit zur Mitbenutzung der Gemeinschaftsküche und kostenloses WLAN. Handtücher und Bettwäsche sind im Preis enthalten, ebenso die wöchentliche Reinigung der Gemeinschaftsflächen. Die Reinigung des eigenen Zimmers durch unser Personal lässt sich gegen Aufpreis dazubuchen.",
+  en: "All our accommodations are clean, modern and fully furnished. No matter if you choose a room with or without private bathroom, all rooms will be equipped with their own TV and fridge. You will also have access to common kitchen facilities and be able to use our free WiFi. Towels and linen are included in the price, so is a weekly cleaning of the common areas. Cleaning of your long-term room by our staff can be arranged for an additional fee.",
 };
 
 // --- Firmenkunden: aus dem Firmenflyer -------------------------------------
