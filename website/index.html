@@ -27,7 +27,26 @@
   </head>
   <body>
     <div id="root"></div>
+
+    <!-- Die Buchungsmaske ist eine Angular-Anwendung, kein Custom Element: ihr
+         Skript sucht einmal beim Start document.querySelector("ibe-up") und
+         wirft sonst "The selector ibe-up did not match any elements". Das
+         Element muss also schon im HTML stehen, bevor das Skript laeuft --
+         React rendert erst danach. Die Seite holt es sich spaeter an seinen
+         Platz im Abschnitt "Buchen". Bis dahin steht es ausserhalb des
+         Sichtfelds, damit es nicht aufblitzt. -->
+    <div id="ibe-start" style="position:absolute;left:-9999px;top:0;width:1px;overflow:hidden">
+      <ibe-up ibe-key="f291a9eb-f08c-4cfc-b119-ce5c644b691e" language="de"></ibe-up>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
-    <script type="text/javascript" src="https://ibe.uphotel.agency/ibe.min.js"></script>
+    <!-- onload/onerror statt Resource-Timing: bei fremden Hosts meldet die
+         Zeitmessung ohne Timing-Allow-Origin immer 0 Bytes, ein geglueckter
+         Abruf sieht dort also aus wie ein gescheiterter. -->
+    <script
+      type="text/javascript"
+      src="https://ibe.uphotel.agency/ibe.min.js"
+      onload="window.__IBE_SKRIPT = true"
+      onerror="window.__IBE_SKRIPT = false"
+    ></script>
   </body>
 </html>

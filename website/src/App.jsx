@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { initMotion } from "./motion.js";
+import { initMotion, scrolleZu } from "./motion.js";
 import Preisrechner from "./components/Preisrechner.jsx";
 import { SpracheContext, t as uebersetze, UI } from "./i18n.js";
 import { useRoute } from "./router.js";
@@ -45,6 +45,7 @@ function AnfrageLink({ sprache, ui, variant = "primary", label, betreff, text })
 
 export default function App() {
   const videoRef = useRef(null);
+  const maskeRef = useRef(null);
   const [sprache, setSprache] = useState("de");
   // Die Buchungsmaske gehoert einem fremden Server. Laedt sein Skript nicht,
   // bliebe hier sonst ein leeres Loch statt eines Wegs zur Buchung.
@@ -58,42 +59,54 @@ export default function App() {
   useEffect(() => {
     let abgebrochen = false;
     const quelle = "https://ibe.uphotel.agency/ibe.min.js";
+    const maske = document.querySelector("ibe-up");
 
-    const befund = () => {
-      const treffer = performance
-        .getEntriesByType("resource")
-        .filter((e) => e.name === quelle);
-      // Nicht an responseEnd messen: auch ein gescheiterter Abruf hinterlaesst
-      // einen Eintrag mit responseEnd > 0. Nur ein Koerper beweist den Abruf --
-      // encodedBodySize deckt dabei den Fall aus dem Browsercache mit ab, wo
-      // transferSize 0 ist.
-      const bytes = treffer.reduce(
-        (n, e) => n + Math.max(e.encodedBodySize || 0, e.transferSize || 0), 0);
-      const geladen = bytes > 0;
-      return { geladen, bytes, angemeldet: Boolean(customElements.get("ibe-up")) };
-    };
+    // Das Element wandert aus seinem Startplatz in den Abschnitt. React
+    // rendert in diesen Behaelter nie Kinder, deshalb bleibt der Knoten dort
+    // unangetastet.
+    if (maske && maskeRef.current && maske.parentElement !== maskeRef.current) {
+      maskeRef.current.appendChild(maske);
+      const start = document.getElementById("ibe-start");
+      if (start) start.remove();
+    }
 
-    const uhr = setTimeout(() => {
-      if (abgebrochen) return;
+    // Angular meldet kein Custom Element an -- ob die Maske laeuft, zeigt sich
+    // nur daran, dass sie in ihr Element hineingerendert hat. Ihre eigene
+    // Fehlerbox zaehlt dabei nicht als Erfolg: lehnt die Schnittstelle des
+    // Anbieters ab, zeichnet Angular ein .ibe-load-error, und das soll kein
+    // Gast sehen -- dann zeigen wir lieber den Weg ueber die Anfrage.
+    const laeuft = () =>
+      Boolean(maske) &&
+      maske.childElementCount > 0 &&
+      !maske.querySelector(".ibe-load-error");
+
+    // Das Skript-Tag in index.html setzt die Flagge selbst. Undefined heisst
+    // "noch unterwegs" und zaehlt hier als nicht geladen.
+    const befund = () => ({ geladen: window.__IBE_SKRIPT === true });
+
+    const takt = setInterval(() => {
+      if (abgebrochen || !laeuft()) return;
+      clearInterval(takt);
+      clearTimeout(frist);
+      setIbeFehlt(false);
+      setIbeGrund(null);
+    }, 300);
+
+    const frist = setTimeout(() => {
+      if (abgebrochen || laeuft()) return;
+      clearInterval(takt);
       const b = befund();
       setIbeGrund(b.geladen ? "kein-element" : "kein-skript");
       setIbeFehlt(true);
       console.warn(
-        "[Buchungsmaske] Skript abgerufen:", b.geladen,
-        "| uebertragene Bytes:", b.bytes,
-        "| <ibe-up> angemeldet:", b.angemeldet,
+        "[Buchungsmaske] Skript geladen:", b.geladen,
+        "| <ibe-up> vorhanden:", Boolean(maske),
+        "| hineingerendert:", laeuft(),
         "| Quelle:", quelle,
       );
-    }, 9000);
+    }, 12000);
 
-    customElements.whenDefined("ibe-up").then(() => {
-      if (abgebrochen) return;
-      clearTimeout(uhr);
-      setIbeFehlt(false);
-      setIbeGrund(null);
-    });
-
-    return () => { abgebrochen = true; clearTimeout(uhr); };
+    return () => { abgebrochen = true; clearInterval(takt); clearTimeout(frist); };
   }, []);
   const istHome = pfad === "/";
   const ui = UI[sprache];
@@ -124,7 +137,20 @@ export default function App() {
         <Link className="nav__logo" to="/" gehe={gehe}>Do Step Inn <em>Living</em></Link>
         <nav className="nav__links" aria-label={sprache === "de" ? "Abschnitte" : "Sections"}>
           {istHome
-            ? ui.nav.map(([label, href]) => <a key={href} href={href}>{label}</a>)
+            ? ui.nav.map(([label, href]) => (
+                <a
+                  key={href}
+                  href={href}
+                  onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+                    // Nur abfangen, wenn der Abschnitt wirklich da ist --
+                    // sonst soll der Browser seinen normalen Weg gehen.
+                    if (scrolleZu(href)) e.preventDefault();
+                  }}
+                >
+                  {label}
+                </a>
+              ))
             : <Link to="/" gehe={gehe}>{sprache === "de" ? "Zur Startseite" : "Back to home"}</Link>}
         </nav>
         <div className="nav__end">
@@ -238,7 +264,7 @@ export default function App() {
               der Sprache, damit sie beim Umschalten neu aufgebaut wird -- ein
               blosses Attribut-Update greift sie nicht auf. */}
           <div className="buchen__maske" data-reveal>
-            <ibe-up key={sprache} ibe-key={IBE.schluessel} language={sprache}></ibe-up>
+            <div className="buchen__ziel" ref={maskeRef} />
             {ibeFehlt && (
               <div className="buchen__ersatz">
                 <p className="muted">{t(IBE.ersatz)}</p>

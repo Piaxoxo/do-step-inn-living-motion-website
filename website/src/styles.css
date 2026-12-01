@@ -1189,6 +1189,12 @@ section {
   overflow-x: auto;
 }
 
+.buchen__ziel { min-width: 0; }
+
+/* Lehnt die Schnittstelle des Anbieters ab, zeichnet Angular seine eigene
+   Fehlerbox in das Element. An ihrer Stelle steht unser Weg ueber die
+   Anfrage, also bleibt sie verborgen. */
+.buchen__maske .ibe-load-error { display: none; }
 .buchen__maske ibe-up { display: block; min-width: 0; }
 
 .buchen__befund {

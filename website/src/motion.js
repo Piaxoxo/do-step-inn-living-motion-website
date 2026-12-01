@@ -13,6 +13,32 @@ export function nachObenSpringen() {
   window.scrollTo(0, 0);
 }
 
+/**
+ * Zu einem Abschnitt springen. Ein nativer Ankersprung bewegt den echten
+ * Scroll, waehrend Lenis seine eigene Position weiterfuehrt -- die Seite
+ * schnappt dann sofort zurueck. Deshalb muss Lenis selbst springen.
+ * Gibt zurueck, ob das Ziel gefunden wurde.
+ */
+export function scrolleZu(auswahl) {
+  const ziel = document.querySelector(auswahl);
+  if (!ziel) return false;
+  // Die Kopfzeile selbst messen, nicht --nav-h auslesen: die Variable steht
+  // in rem, und parseFloat machte daraus 5 statt 80 Pixel.
+  const leiste = document.querySelector(".nav, header");
+  const kopf = leiste ? leiste.getBoundingClientRect().height : 0;
+  if (aktivesLenis) {
+    // Die Zielhoehe selbst ausrechnen statt das Element zu uebergeben: Lenis
+    // misst dann ueber offsetTop, und dessen Bezugspunkt ist hier nicht das
+    // Dokument -- die Abschnitte landeten rund hundert Pixel zu tief.
+    const y = ziel.getBoundingClientRect().top + window.scrollY - kopf - 16;
+    aktivesLenis.scrollTo(Math.max(0, y));
+  } else {
+    // Ohne Lenis (reduzierte Bewegung, Touch) genuegt der Browser.
+    ziel.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth" });
+  }
+  return true;
+}
+
 export const prefersReducedMotion = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 

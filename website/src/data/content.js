@@ -37,8 +37,8 @@ export const IBE = {
       en: "Technical note: the booking provider's script was not loaded — possible causes are an ad blocker, a network block, or an outage at the provider.",
     },
     "kein-element": {
-      de: "Technischer Hinweis: Das Skript des Buchungsanbieters wurde geladen, meldet aber keine Buchungsmaske an — vermutlich ist der Zugangsschlüssel nicht für diese Domain freigeschaltet.",
-      en: "Technical note: the booking provider's script loaded but registers no booking mask — the access key is probably not enabled for this domain.",
+      de: "Technischer Hinweis: Das Skript des Buchungsanbieters wurde geladen, die Maske startet aber nicht — der Zugangsschlüssel ist für diese Domain nicht freigeschaltet.",
+      en: "Technical note: the booking provider's script loaded but the mask does not start — the access key is not enabled for this domain.",
     },
   },
 };

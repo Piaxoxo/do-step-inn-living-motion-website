@@ -443,3 +443,43 @@ Datenschutzerklärung steht: die Maske lädt von einem fremden Server und
 Abschnitt „Buchungsmaske" bleibt deshalb markiert, damit die Rechtsprüfung ihn
 sieht. Offen bleiben dort weiterhin: Firma und Adresse des Anbieters sowie der
 Auftragsverarbeitungsvertrag.
+
+## Nachtrag 6 — Warum die Buchungsmaske nicht startete (01.12.2026)
+
+Mit Netzzugang zum Anbieter aufgeklärt. Es waren **zwei** Ursachen, nicht eine.
+
+**1. Die Maske ist kein Custom Element, sondern eine Angular-Anwendung.**
+`ibe.min.js` enthält kein einziges `customElements.define`. Stattdessen:
+
+    var t = document.querySelector("ibe-up");
+    if (t) { var n = t.getAttribute("ibe-key"); … }
+
+Das läuft **einmal beim Start**. Unser Skript steht am Ende des Body, React
+rendert aber erst danach — Angular fand nichts und startete nie. Das Element
+steht jetzt fest in `index.html`, außerhalb des Sichtfelds, und React holt es
+nach dem Mounten an seinen Platz im Abschnitt „Buchen". Deshalb darf dort auch
+kein `<ibe-up>` mehr aus JSX kommen.
+
+**2. Der Zugangsschlüssel ist auf eine Domain beschränkt.** Nach dem Start ruft
+Angular `https://ibe-server.myibe.com/api/ibe/connect` und bekommt:
+
+    {"name":"IbeDomainNotWhiteListed","status":403,
+     "message":"Access Denied. The domain … has not been whitelisted"}
+
+Direkt gegen die Schnittstelle geprüft, mit dem Schlüssel aus `content.js`:
+
+| Herkunft | Antwort |
+|---|---|
+| `https://dostepinn-living.at` | besteht die Prüfung (406, kein 403) |
+| `https://www.dostepinn-living.at` | nicht freigeschaltet |
+| `https://dostepinn.at`, `https://www.dostepinn.at` | nicht freigeschaltet |
+| `https://do-step-inn-living-web.vercel.app` | nicht freigeschaltet |
+
+**Freigeschaltet ist genau `dostepinn-living.at`, ohne www.** Jede andere
+Adresse — die Vercel-Adresse, eine neue Subdomain, auch `www.` davor — muss der
+Anbieter zusätzlich eintragen, sonst bleibt die Maske leer.
+
+Lehnt die Schnittstelle ab, zeichnet Angular eine eigene Fehlerbox
+(`.ibe-load-error`). Die ist per CSS verborgen und zählt in `App.jsx`
+ausdrücklich **nicht** als gestartete Maske — an ihrer Stelle steht der Weg
+über die Anfrage.
