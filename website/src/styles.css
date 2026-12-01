@@ -1191,6 +1191,15 @@ section {
 
 .buchen__maske ibe-up { display: block; min-width: 0; }
 
+.buchen__befund {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  opacity: 0.75;
+  max-width: 62ch;
+}
+
 .buchen__ersatz {
   display: grid;
   gap: 1rem;

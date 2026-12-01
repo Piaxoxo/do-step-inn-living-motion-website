@@ -49,16 +49,50 @@ export default function App() {
   // Die Buchungsmaske gehoert einem fremden Server. Laedt sein Skript nicht,
   // bliebe hier sonst ein leeres Loch statt eines Wegs zur Buchung.
   const [ibeFehlt, setIbeFehlt] = useState(false);
+  // Warum sie fehlt, nicht nur dass sie fehlt: der Unterschied zwischen
+  // "Skript kam nie an" und "Skript kam an, meldet aber kein Element" ist der
+  // Unterschied zwischen einem Netzproblem und einem falschen Elementnamen.
+  const [ibeGrund, setIbeGrund] = useState(null);
   const [pfad, gehe] = useRoute();
 
   useEffect(() => {
     let abgebrochen = false;
-    const uhr = setTimeout(() => { if (!abgebrochen) setIbeFehlt(true); }, 6000);
+    const quelle = "https://ibe.uphotel.agency/ibe.min.js";
+
+    const befund = () => {
+      const treffer = performance
+        .getEntriesByType("resource")
+        .filter((e) => e.name === quelle);
+      // Nicht an responseEnd messen: auch ein gescheiterter Abruf hinterlaesst
+      // einen Eintrag mit responseEnd > 0. Nur ein Koerper beweist den Abruf --
+      // encodedBodySize deckt dabei den Fall aus dem Browsercache mit ab, wo
+      // transferSize 0 ist.
+      const bytes = treffer.reduce(
+        (n, e) => n + Math.max(e.encodedBodySize || 0, e.transferSize || 0), 0);
+      const geladen = bytes > 0;
+      return { geladen, bytes, angemeldet: Boolean(customElements.get("ibe-up")) };
+    };
+
+    const uhr = setTimeout(() => {
+      if (abgebrochen) return;
+      const b = befund();
+      setIbeGrund(b.geladen ? "kein-element" : "kein-skript");
+      setIbeFehlt(true);
+      console.warn(
+        "[Buchungsmaske] Skript abgerufen:", b.geladen,
+        "| uebertragene Bytes:", b.bytes,
+        "| <ibe-up> angemeldet:", b.angemeldet,
+        "| Quelle:", quelle,
+      );
+    }, 9000);
+
     customElements.whenDefined("ibe-up").then(() => {
       if (abgebrochen) return;
       clearTimeout(uhr);
       setIbeFehlt(false);
+      setIbeGrund(null);
     });
+
     return () => { abgebrochen = true; clearTimeout(uhr); };
   }, []);
   const istHome = pfad === "/";
@@ -208,6 +242,7 @@ export default function App() {
             {ibeFehlt && (
               <div className="buchen__ersatz">
                 <p className="muted">{t(IBE.ersatz)}</p>
+                {ibeGrund && <p className="buchen__befund">{t(IBE.befund[ibeGrund])}</p>}
                 <AnfrageLink
                   sprache={sprache}
                   ui={ui}
