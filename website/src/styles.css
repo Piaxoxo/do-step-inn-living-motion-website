@@ -286,18 +286,6 @@ a {
   font-style: italic;
 }
 
-.notice {
-  border: 1px solid rgba(216, 167, 160, 0.55);
-  background: rgba(216, 167, 160, 0.12);
-  color: #8a5049;
-  border-radius: 14px;
-  padding: 0.95rem 1.2rem;
-  line-height: 1.55;
-  max-width: 70ch;
-  margin-top: 1.5rem;
-  font-size: 0.9375rem;
-}
-
 .panel {
   position: relative;
   background: rgba(255, 255, 255, 0.86);

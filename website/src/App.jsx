@@ -296,11 +296,6 @@ export default function App() {
             <h2 data-maske>{ui.preiseTitel}</h2>
             <p className="lede">{ui.preiseText}</p>
           </div>
-          <p className="notice" data-reveal>
-            {sprache === "de"
-              ? "Die Kategorien im Rechner folgen der Firmenpreisliste und beschreiben die Belegung. Die Zimmertypen weiter oben beschreiben die Ausstattung."
-              : "The categories in the calculator follow the company price list and describe occupancy. The room types above describe the fit-out."}
-          </p>
           <div data-reveal><Preisrechner /></div>
           <ul className="footnotes" data-reveal>
             {t(PREIS_REGELN).map((r) => <li key={r}>{r}</li>)}

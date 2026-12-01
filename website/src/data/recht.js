@@ -97,8 +97,8 @@ export const DATENSCHUTZ = {
     {
       titel: { de: "Hosting", en: "Hosting" },
       text: {
-        de: "Die Website wird bei Vercel Inc. gehostet. Beim Abruf werden technisch notwendige Server-Logdaten verarbeitet (IP-Adresse, Zeitpunkt, abgerufene Datei, Browsertyp). Rechtsgrundlage ist unser berechtigtes Interesse am sicheren Betrieb der Website (Art. 6 Abs. 1 lit. f DSGVO).",
-        en: "The website is hosted by Vercel Inc. On access, technically necessary server log data is processed (IP address, time, file requested, browser type). The legal basis is our legitimate interest in operating the site securely (Art. 6(1)(f) GDPR).",
+        de: "Beim Abruf dieser Seite verarbeitet unser Hosting-Anbieter technisch notwendige Server-Logdaten (IP-Adresse, Zeitpunkt, abgerufene Datei, Browsertyp). Die Bilder und der Hintergrundfilm werden von Servern der Vercel Inc. geladen; dabei wird Ihre IP-Adresse an Vercel übertragen. Rechtsgrundlage ist unser berechtigtes Interesse am sicheren Betrieb der Website (Art. 6 Abs. 1 lit. f DSGVO).",
+        en: "When this page is accessed, our hosting provider processes technically necessary server log data (IP address, time, file requested, browser type). The images and the background film are loaded from servers of Vercel Inc., which transmits your IP address to Vercel. The legal basis is our legitimate interest in operating the site securely (Art. 6(1)(f) GDPR).",
       },
     },
     {
