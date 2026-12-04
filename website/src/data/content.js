@@ -27,9 +27,14 @@ export const IBE = {
 
 export const KONTAKT = {
   email: "reservierung@dostepinn.at",
+  // Zwei Nummern, zwei Zustaendigkeiten: die Reservierung ist werktags
+  // besetzt, die Rezeption rund um die Uhr.
   telefon: "+43 676 3682844",
   telefonHref: "tel:+436763682844",
-  erreichbarkeit: { de: "Mo–Fr 08:00–17:00 Uhr", en: "Mon–Fri 8 am – 5 pm" },
+  telefonZeiten: { de: "Mo–Fr 08:00–17:00 Uhr", en: "Mon–Fri 8 am – 5 pm" },
+  rezeption: "+43 699 19232769",
+  rezeptionHref: "tel:+4369919232769",
+  rezeptionZeiten: { de: "24 Stunden an 365 Tagen", en: "24 hours, 365 days a year" },
   betreiber: "Kern Beherbergungsbetriebs GmbH",
   home: "https://dostepinn-living.at/",
   agb: "https://dostepinn-living.at/contact-copy/",
@@ -81,33 +86,33 @@ export const ZIMMER_BILDER = [
 
 export const ZIMMERTYPEN = [
   {
-    id: "standard",
+    id: "apartmentzimmer",
     tarif: "standard",
-    name: { de: "Standard Zimmer", en: "Standard room" },
+    name: { de: "Apartmentzimmer", en: "Apartment room" },
     kern: { de: "Geteiltes Bad", en: "Shared bathroom" },
     text: {
       de: "Als Einzel-, Doppel- oder Zweibettzimmer verfügbar. Mit Mini-Kühlschrank, TV und WLAN. Dusche und WC liegen außerhalb des Zimmers und werden geteilt.",
-      en: "Available as a single, double- or twin room; equipped with mini fridge, TV and WiFi; shared shower and toilet facilities outside",
+      en: "Available as a single, double or twin room; equipped with mini fridge, TV and WiFi; shared shower and toilet facilities outside",
     },
   },
   {
-    id: "standard-hochbett",
+    id: "apartmentzimmer-hochbett",
     tarif: "standard",
-    name: { de: "Standard Zimmer mit Hochbett", en: "Standard room with additional loft bed" },
+    name: { de: "Apartmentzimmer mit Hochbett", en: "Apartment room with loft bed" },
     kern: { de: "Platz für eine Person mehr", en: "Room for one more" },
     text: {
-      de: "Als Einzel-, Doppel- oder Zweibettzimmer mit zusätzlichem Hochbett. Mit Mini-Kühlschrank, TV und WLAN. Dusche und WC liegen außerhalb und werden geteilt.",
-      en: "Available as a single, double- or twin room with an additional loft bed; equipped with mini fridge, TV and WiFi; shared shower and toilet facilities outside",
+      de: "Als Einzel- oder Zweibettzimmer mit zusätzlichem Hochbett. Mit Mini-Kühlschrank, TV und WLAN. Dusche und WC liegen außerhalb und werden geteilt.",
+      en: "Available as a single or twin room with an additional loft bed; equipped with mini fridge, TV and WiFi; shared shower and toilet facilities outside",
     },
   },
   {
-    id: "premium",
+    id: "hotelzimmer",
     tarif: "premium",
-    name: { de: "Premium Zimmer", en: "Premium room" },
+    name: { de: "Hotelzimmer", en: "Hotel room" },
     kern: { de: "Eigenes Bad", en: "Private bathroom" },
     text: {
       de: "Als Einzel-, Doppel- oder Zweibettzimmer mit eigener Dusche und eigenem WC. Mit Mini-Kühlschrank, TV und WLAN.",
-      en: "Available as a single, double- or twin room; with private shower/toilet facilities, equipped with mini fridge, TV and WiFi",
+      en: "Available as a single, double or twin room with private shower and toilet; equipped with mini fridge, TV and WiFi",
     },
   },
   {
@@ -118,6 +123,16 @@ export const ZIMMERTYPEN = [
     text: {
       de: "Eigene Einheit mit Bad, WC und kleiner Küche.",
       en: "These entities are equipped with bathroom, toilet and a small kitchen",
+    },
+  },
+  {
+    id: "mehrbettzimmer",
+    tarif: "standard",
+    name: { de: "Zimmer für 3 oder 4 Personen", en: "Room for 3 or 4 people" },
+    kern: { de: "Für Gruppen und Teams", en: "For groups and teams" },
+    text: {
+      de: "Zimmer für drei oder vier Personen. Mit Mini-Kühlschrank, TV und WLAN.",
+      en: "Rooms for three or four people; equipped with mini fridge, TV and WiFi",
     },
   },
 ];
@@ -166,7 +181,7 @@ export const EXTRAS_FUSSNOTE = {
 
 export const MINDEST_NAECHTE = 3;   // Nachtpreis gilt laut Flyer ab 3 Nächten
 export const MONAT_NAECHTE = 30;
-export const SCHLUESSELKAUTION = 40;
+export const SCHLUESSELKAUTION = 30;
 
 export const PREIS_REGELN = {
   de: [
@@ -174,14 +189,14 @@ export const PREIS_REGELN = {
     "Der Nachtpreis gilt ab 3 Nächten (So–Fr), der Wochenpreis ab 7 Nächten, der Monatspreis ab 30 Nächten.",
     "Bei Monats- und Wochenzimmern ist wöchentlich eine Reinigung inkl. Bettwäschewechsel inkludiert. Bei kürzeren Aufenthalten wird täglich Klopapier aufgefüllt, Mist entleert und auf Wunsch werden Handtücher gewechselt.",
     "Ab einer Vertragsdauer von 3 Monaten entfällt die Ortstaxe — der finale Preis wird dann individuell gerechnet.",
-    "Keine Kaution — ausgenommen 40 € Schlüsselkaution, die am Ende des Aufenthalts zurückerstattet wird.",
+    "Keine Kaution und keine Provision — lediglich eine Schlüsselkaution von 30 €, bis der Schlüssel retourniert wird.",
   ],
   en: [
     "All prices include VAT and city tax, per room. Subject to availability; prices may change.",
     "The nightly rate applies from 3 nights (Sun–Fri), the weekly rate from 7 nights, the monthly rate from 30 nights.",
     "Weekly and monthly rooms include one clean per week with a change of linen. On shorter stays, toilet paper is restocked daily, bins are emptied and towels changed on request.",
     "From a contract term of 3 months the city tax no longer applies — the final price is then calculated individually.",
-    "No deposit — apart from a € 40 key deposit, returned at the end of your stay.",
+    "No deposit and no commission — only a € 30 key deposit, held until the key is returned.",
   ],
 };
 
@@ -222,16 +237,16 @@ export const STANDORTE = [
     ort: "1120 Wien",
     bahnhof: { de: "Wien Meidling · 3 Minuten zu Fuß", en: "Wien Meidling · 3 minutes on foot" },
     text: {
-      de: "Drei Gehminuten vom Bahnhof Wien Meidling: direkte Zugverbindung zum Flughafen, Bahn, die U6 sowie mehrere Bus- und Straßenbahnhaltestellen. Direkt gegenüber der Europlaza und in unmittelbarer Nähe vieler Einkaufsmöglichkeiten.",
-      en: "Do Step Inn Hotel Meidling is a 3 min walking distance from Wien-Meidling train station where you find a direct connection to the airport (via train); the railway; the underground line U6 and several bus and tram stops. This location is situated in close proximity to a variety of shopping options and located just opposite of the Europlaza.",
+      de: "Drei Gehminuten vom Bahnhof Wien Meidling: direkte Zugverbindung zum Flughafen, Bahnhof mit Anbindung zu sämtlichen internationalen Zügen, die U6 sowie mehrere Bus- und Straßenbahnhaltestellen. Direkt gegenüber der Europlaza und in unmittelbarer Nähe vieler Einkaufsmöglichkeiten.",
+      en: "Do Step Inn Hotel Meidling is a 3 min walking distance from Wien-Meidling train station where you find a direct connection to the airport (via train); a station served by all international trains; the underground line U6 and several bus and tram stops. This location is situated in close proximity to a variety of shopping options and located just opposite of the Europlaza.",
     },
     zusatz: {
-      de: "Meidling bietet viele Standard Zimmer mit Hochbett sowie zahlreiche Premium Zimmer mit eigenem Bad. Alle Zimmer haben Zugang zur Gemeinschaftsküche und sind mit eigenem Kühlschrank ausgestattet. Für Gruppen und Firmen gibt es Speziallösungen.",
-      en: "Do Step Inn Meidling offers a great number of standard rooms with additional loft beds as well as countless premium rooms with private bathroom facilities. All our rooms get access to public kitchen facilities and are equipped with a personal small fridge in each room. For groups and companies we arrange tailored solutions.",
+      de: "Meidling bietet zahlreiche Hotelzimmer, ein Mini-Apartment sowie Apartmentzimmer mit Hochbett. Alle Zimmer haben Zugang zur Gemeinschaftsküche und sind mit eigenem Kühlschrank ausgestattet. Für Gruppen und Firmen gibt es Speziallösungen.",
+      en: "Do Step Inn Meidling offers a great number of hotel rooms, one mini apartment and apartment rooms with a loft bed. All our rooms get access to public kitchen facilities and are equipped with a personal small fridge in each room. For groups and companies we arrange tailored solutions.",
     },
     merkmale: {
-      de: ["Gegenüber der Europlaza", "Gemeinschaftsküche", "Standard mit Hochbett & Premium", "Speziallösungen für Gruppen und Firmen"],
-      en: ["Opposite Europlaza", "Shared kitchen", "Standard with loft bed & premium", "Tailored solutions for groups and companies"],
+      de: ["Gegenüber der Europlaza", "Gemeinschaftsküche", "Hotelzimmer & Apartmentzimmer", "Speziallösungen für Gruppen und Firmen"],
+      en: ["Opposite Europlaza", "Shared kitchen", "Hotel rooms & apartment rooms", "Tailored solutions for groups and companies"],
     },
   },
   {
@@ -242,12 +257,12 @@ export const STANDORTE = [
     ort: "1040 Wien",
     bahnhof: { de: "Wien Hauptbahnhof · gegenüber", en: "Wien Hauptbahnhof · opposite" },
     text: {
-      de: "Direkt gegenüber dem Hauptbahnhof: Direktverbindung zum Flughafen, Bahn, die U1 und mehrere Straßenbahnlinien. Das Schloss Belvedere ist in zehn Gehminuten erreichbar.",
+      de: "Direkt gegenüber dem Hauptbahnhof: Direktverbindung zum Flughafen, Hauptbahnhof Wien, die U1 und mehrere Straßenbahnlinien. Das Schloss Belvedere ist in zehn Gehminuten erreichbar.",
       en: "Do Step Inn Central is located opposite of Wien Hauptbahnhof, the central train station, where you find a direct connection to the airport, the railway, underground line U1 and multiple tram stops. It is also located within a 10 minutes walking distance to Belvedere castle, one Vienna's most popular attractions.",
     },
     zusatz: {
-      de: "Am Südtiroler Platz gibt es eine frisch renovierte Wohnung mit drei Mini-Apartment-Doppelzimmern. Alle drei haben ein eigenes Bad, TV und Kühlschrank; die Küche teilen sich die drei Zimmer.",
-      en: "At Südtiroler Platz we offer a newly renovated flat with a total of 3 mini apartment double rooms. All 3 double rooms are equipped with a private bathroom, a TV and a small fridge, and able to access a mutual kitchen shared between the 3 rooms.",
+      de: "Am Südtiroler Platz befinden sich drei Mini-Apartments, die jeweils mit Doppelbett, eigenem Badezimmer, TV und Kitchenette ausgestattet sind.",
+      en: "At Südtiroler Platz there are three mini apartments, each with a double bed, a private bathroom, a TV and a kitchenette.",
     },
     merkmale: {
       de: ["Frisch renoviert", "3 Mini-Apartment-Doppelzimmer", "Eigenes Bad je Zimmer", "10 Minuten zum Belvedere"],
@@ -260,18 +275,18 @@ export const STANDORTE = [
     art: { de: "Apartmentwohnung", en: "Apartment flat" },
     strasse: "Kollergasse 9",
     ort: "1030 Wien",
-    bahnhof: { de: "Wien Mitte · in unmittelbarer Nähe", en: "Wien Mitte · close by" },
+    bahnhof: { de: "Wien Mitte · 7 Minuten zu Fuß", en: "Wien Mitte · 7 minutes on foot" },
     text: {
-      de: "In unmittelbarer Nähe der Station Wien Mitte: Direktverbindung zum Flughafen, Bahn, die U3 und U4, Straßenbahn sowie ein großes Einkaufszentrum.",
-      en: "Our apartments in Kollergasse are located in close proximity of Wien Mitte station, where you find a direct connection to the airport, the railway, underground line U3 and U4 and tram as well as a large shopping mall.",
+      de: "Sieben Gehminuten von der Station Wien Mitte entfernt: Direktverbindung zum Flughafen, Bahn, die U3 und U4, Straßenbahn sowie ein großes Einkaufszentrum.",
+      en: "Our apartments in Kollergasse are a 7 minute walk from Wien Mitte station, where you find a direct connection to the airport, the railway, underground line U3 and U4 and tram as well as a large shopping mall.",
     },
     zusatz: {
-      de: "In der Kollergasse gibt es eine moderne Wohnung mit mehreren Standard Zimmern mit Hochbett. Alle Zimmer haben TV und Kühlschrank; Küche, Bad und WC werden geteilt.",
-      en: "In Kollergasse we offer a modern flat with several standard rooms with additional loft bed. All rooms are equipped with a TV and a small fridge and are able to access a mutual kitchen as well as shared bathroom and toilet facilities.",
+      de: "In der Kollergasse befinden sich vier Apartmentzimmer mit Hochbett. Alle Zimmer haben TV und Kühlschrank; Küche, Bad und WC werden geteilt.",
+      en: "In Kollergasse there are four apartment rooms with a loft bed. All rooms are equipped with a TV and a small fridge and are able to access a mutual kitchen as well as shared bathroom and toilet facilities.",
     },
     merkmale: {
-      de: ["Moderne Wohnung", "Standard Zimmer mit Hochbett", "Geteilte Küche & Bad", "U3 und U4"],
-      en: ["Modern flat", "Standard rooms with loft bed", "Shared kitchen & bathroom", "U3 and U4"],
+      de: ["Moderne Wohnung", "Vier Apartmentzimmer mit Hochbett", "Geteilte Küche & Bad", "U3 und U4"],
+      en: ["Modern flat", "Four apartment rooms with loft bed", "Shared kitchen & bathroom", "U3 and U4"],
     },
   },
 ];
@@ -298,7 +313,7 @@ export const VORTEILE = {
 
 export const ZIELGRUPPEN = {
   de: [
-    "Alle, die komfortabel und preiswert in Wien sein wollen",
+    "Alle, die komfortabel und preiswert in Wien wohnen wollen",
     "Alle, die längerfristig eine Unterkunft suchen",
     "Studierende jeden Alters",
     "Pendelnde und Arbeitssuchende ohne festen Wohnsitz in Wien",
@@ -306,7 +321,7 @@ export const ZIELGRUPPEN = {
     "Unternehmen, die Mitarbeitende längerfristig unterbringen",
   ],
   en: [
-    "Everyone who wants to stay in Vienna comfortably and affordably",
+    "Everyone who wants to live in Vienna comfortably and affordably",
     "All individuals looking for long term accommodation",
     "Students of all ages",
     "Migrant workers and job hunters without permanent residency",
@@ -374,10 +389,10 @@ export const INNSIDER = {
 };
 
 export const KONDITIONEN = [
-  { frage: { de: "Mindestaufenthalt", en: "Minimum stay" }, antwort: { de: "Kein fixer Mindestaufenthalt. Die Nachtpreise laut Firmenflyer gelten ab 3 Nächten. Zu jedem Monatsende kündbar.", en: "No fixed minimum stay. The nightly rates in the company flyer apply from 3 nights. Cancellable at the end of any month." } },
-  { frage: { de: "Kaution", en: "Deposit" }, antwort: { de: "Keine — außer 40 € Schlüsselkaution, die zurückerstattet wird.", en: "None — apart from a € 40 key deposit, which is returned." } },
-  { frage: { de: "Nebenkosten", en: "Running costs" }, antwort: { de: "Strom und Instandhaltung sind in der Monatsmiete enthalten.", en: "Electricity and maintenance are included in the monthly rent." } },
-  { frage: { de: "Rauchen", en: "Smoking" }, antwort: { de: "Nicht gestattet.", en: "Not permitted." } },
+  { frage: { de: "Mindestaufenthalt", en: "Minimum stay" }, antwort: { de: "Kein fixer Mindestaufenthalt. Die Nachtpreise laut Firmenflyer gelten ab 3 Nächten. Bei Langzeitaufenthalten gibt es flexible Kündigungsmöglichkeiten — in der Regel nur 15 Tage Kündigungsfrist.", en: "No fixed minimum stay. The nightly rates in the company flyer apply from 3 nights. Long stays can be ended flexibly — as a rule with only 15 days' notice." } },
+  { frage: { de: "Keine Kaution, keine Provision", en: "No deposit, no commission" }, antwort: { de: "An den Standorten Felberstraße, Kollergasse und Südtiroler Platz wird lediglich eine Schlüsselkaution von 30 € verlangt, bis der Schlüssel retourniert wird.", en: "At Felberstraße, Kollergasse and Südtiroler Platz we only ask for a € 30 key deposit, held until the key is returned." } },
+  { frage: { de: "Nebenkosten", en: "Running costs" }, antwort: { de: "Sämtliche Energiekosten, auf normaler Abnutzung basierende Instandhaltungsarbeiten sowie die wöchentliche Reinigung der Allgemeinflächen sind in der Miete enthalten.", en: "All energy costs, maintenance arising from normal wear and tear, and the weekly cleaning of the common areas are included in the rent." } },
+  { frage: { de: "Rauchen", en: "Smoking" }, antwort: { de: "In geschlossenen Räumen ausnahmslos verboten. Bitte nur in den dafür vorgesehenen Bereichen mit aufgestellten Aschenbechern.", en: "Strictly forbidden indoors. Please smoke only in the designated areas, where ashtrays are provided." } },
   { frage: { de: "Haustiere", en: "Pets" }, antwort: { de: "Auf Anfrage.", en: "On request." } },
   { frage: { de: "Barrierefreiheit", en: "Accessibility" }, antwort: { de: "Auf Anfrage.", en: "On request." } },
 ];

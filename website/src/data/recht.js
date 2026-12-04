@@ -198,8 +198,8 @@ export const AGB = {
       titel: { de: "Preise, Ortstaxe und Nebenkosten", en: "Prices, city tax and running costs" },
       absaetze: [
         { text: {
-          de: "Alle Preise verstehen sich pro Zimmer und inklusive Umsatzsteuer sowie Ortstaxe. Strom und Instandhaltung sind enthalten; gesonderte Betriebskostenabrechnungen gibt es nicht.",
-          en: "All prices are per room and include VAT and city tax. Electricity and maintenance are included; there is no separate service-charge settlement." } },
+          de: "Alle Preise verstehen sich pro Zimmer und inklusive Umsatzsteuer sowie Ortstaxe. Sämtliche Energiekosten, auf normaler Abnutzung basierende Instandhaltungsarbeiten sowie die wöchentliche Reinigung der Allgemeinflächen sind enthalten; gesonderte Betriebskostenabrechnungen gibt es nicht.",
+          en: "All prices are per room and include VAT and city tax. All energy costs, maintenance arising from normal wear and tear and the weekly cleaning of the common areas are included; there is no separate service-charge settlement." } },
         { text: {
           de: "Der Nachtpreis gilt ab drei Nächten, der Wochenpreis ab sieben Nächten, der Monatspreis wird für dreißig Nächte verrechnet. Maßgeblich ist die bestätigte Zusammenstellung.",
           en: "The nightly rate applies from three nights, the weekly rate from seven nights, and the monthly rate is charged for thirty nights. The confirmed selection is decisive." } },
@@ -234,8 +234,8 @@ export const AGB = {
       titel: { de: "Schlüsselkaution", en: "Key deposit" },
       absaetze: [
         { text: {
-          de: "Für die Schlüsselübergabe heben wir eine Kaution von 40 Euro ein. Sie wird am Ende des Aufenthalts nach Rückgabe der Schlüssel zurückerstattet. Eine darüber hinausgehende Kaution verlangen wir nicht.",
-          en: "We charge a deposit of 40 euros for the handover of keys. It is returned at the end of the stay once the keys are returned. We do not require any deposit beyond this." } },
+          de: "An den Standorten Felberstraße, Kollergasse und Südtiroler Platz heben wir für die Schlüsselübergabe eine Kaution von 30 Euro ein. Sie wird nach Rückgabe des Schlüssels zurückerstattet. Eine darüber hinausgehende Kaution verlangen wir nicht.",
+          en: "At Felberstraße, Kollergasse and Südtiroler Platz we charge a deposit of 30 euros for the handover of keys. It is returned once the key is returned. We do not require any deposit beyond this." } },
         { text: {
           de: "Wird ein Nebenwohnsitz angemeldet, kann eine gesonderte Kaution vereinbart werden.",
           en: "Where a secondary residence is registered, a separate deposit may be agreed." } },

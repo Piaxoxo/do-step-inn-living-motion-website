@@ -51,7 +51,7 @@ export const UI = {
     kontaktLabel: "Kontakt",
     kontaktTitel: "Wir sind für Sie da.",
     kontaktText: "Sie haben Fragen oder wünschen ein persönliches Angebot? Sagen Sie uns Zeitraum, Personenzahl und Wunschstandort — dann rechnen wir Ihnen das beste Angebot.",
-    eMail: "E-Mail", telefon: "Telefon", erreichbar: "Erreichbarkeit", adresse: "Adresse",
+    eMail: "E-Mail", telefon: "Telefon", reservierung: "Reservierung", rezeption: "Rezeption", adresse: "Adresse",
     claim: "Dein Zuhause auf Zeit.",
     rechtliches: "Rechtliches",
     // Rechner
@@ -66,7 +66,7 @@ export const UI = {
     verrechnet: (n) => `Verrechnet werden ${n} Nächte — diese Staffel ist für Ihren Zeitraum die günstigste.`,
     proNacht: "pro Nacht", proStueck: "pro Stück",
     nachtEinzahl: "Nacht", nachtMehrzahl: "Nächte",
-    schluessel: (b) => `Dazu kommt eine Schlüsselkaution von ${b}, die am Ende zurückerstattet wird.`,
+    schluessel: (b) => `An den Standorten Felberstraße, Kollergasse und Südtiroler Platz kommt eine Schlüsselkaution von ${b} dazu, die nach Rückgabe des Schlüssels zurückerstattet wird.`,
   },
   en: {
     nav: [["Living", "#wohnen"], ["Rooms", "#zimmer"], ["Book", "#buchen"], ["Prices", "#preise"], ["Locations", "#standorte"], ["Companies", "#firmen"], ["Contact", "#kontakt"]],
@@ -107,7 +107,7 @@ export const UI = {
     kontaktLabel: "Contact",
     kontaktTitel: "We are here for you.",
     kontaktText: "We would be happy to send you your personalized offer — just provide your accommodation dates, total number of people staying and your preferred location.",
-    eMail: "Email", telefon: "Phone", erreichbar: "Available", adresse: "Address",
+    eMail: "Email", telefon: "Phone", reservierung: "Reservations", rezeption: "Front desk", adresse: "Address",
     claim: "Your home for a while.",
     rechtliches: "Legal",
     zimmertyp: "Room type", kategorie: "Category", personen: "People", naechte: "Nights", zimmerAnzahl: "Rooms",
@@ -121,6 +121,6 @@ export const UI = {
     verrechnet: (n) => `${n} nights are charged — the cheapest combination for your dates.`,
     proNacht: "per night", proStueck: "each",
     nachtEinzahl: "night", nachtMehrzahl: "nights",
-    schluessel: (b) => `A key deposit of ${b} is added and returned at the end of your stay.`,
+    schluessel: (b) => `At Felberstraße, Kollergasse and Südtiroler Platz a key deposit of ${b} is added and returned once the key is given back.`,
   },
 };

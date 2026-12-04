@@ -420,8 +420,20 @@ export default function App() {
           </div>
           <dl className="contact" data-reveal>
             <div><dt>{ui.eMail}</dt><dd><a href={anfrageHref("Anfrage", "")}>{KONTAKT.email}</a></dd></div>
-            <div><dt>{ui.telefon}</dt><dd><a href={KONTAKT.telefonHref}>{KONTAKT.telefon}</a></dd></div>
-            <div><dt>{ui.erreichbar}</dt><dd>{t(KONTAKT.erreichbarkeit)}</dd></div>
+            <div>
+              <dt>{ui.reservierung}</dt>
+              <dd>
+                <a href={KONTAKT.telefonHref}>{KONTAKT.telefon}</a>
+                <span className="zeile muted">{t(KONTAKT.telefonZeiten)}</span>
+              </dd>
+            </div>
+            <div>
+              <dt>{ui.rezeption}</dt>
+              <dd>
+                <a href={KONTAKT.rezeptionHref}>{KONTAKT.rezeption}</a>
+                <span className="zeile muted">{t(KONTAKT.rezeptionZeiten)}</span>
+              </dd>
+            </div>
             <div>
               <dt>{ui.adresse}</dt>
               <dd>{STANDORTE.map((s) => <span key={s.id} className="zeile">{s.strasse}, {s.ort}</span>)}</dd>
@@ -442,7 +454,7 @@ export default function App() {
             <p>
               <a href={anfrageHref("Anfrage", "")}>{KONTAKT.email}</a><br />
               <a href={KONTAKT.telefonHref}>{KONTAKT.telefon}</a><br />
-              {t(KONTAKT.erreichbarkeit)}
+              <a href={KONTAKT.rezeptionHref}>{KONTAKT.rezeption}</a>
             </p>
           </div>
           <div>
