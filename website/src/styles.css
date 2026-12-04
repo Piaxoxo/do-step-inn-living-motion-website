@@ -1195,6 +1195,76 @@ section {
   border-radius: 18px;
 }
 
+/* === Bildband unter dem Header ============================================ */
+
+/* Drei Spalten: links und rechts je ein Hochformat, in der Mitte zwei
+   Querformate uebereinander. So wird kein Bild in ein fremdes Seitenverhaeltnis
+   gezwungen und nichts Wesentliches abgeschnitten. */
+.headerband {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr 1fr;
+  grid-template-rows: repeat(2, 1fr);
+  gap: clamp(0.7rem, 1.6vw, 1.25rem);
+  margin: 0 0 clamp(3rem, 8vw, 6rem);
+  /* Gleicher Seitenrand wie die Abschnitte, damit die Kanten fluchten. */
+  padding: 0 var(--pad);
+  min-width: 0;
+  /* Ohne feste Hoehe haetten die 1fr-Zeilen nichts, woran sie sich messen --
+     das Band waere null Pixel hoch. */
+  height: clamp(360px, 46vw, 620px);
+  perspective: 1500px;
+}
+
+.headerband__bild {
+  position: relative;
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid var(--line-soft);
+  background: var(--sand);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Die Hochformate tragen je eine volle Spalte ueber beide Zeilen. */
+.headerband__bild.ist-hoch:first-child { grid-column: 1; grid-row: 1 / span 2; }
+.headerband__bild.ist-hoch:last-child  { grid-column: 3; grid-row: 1 / span 2; }
+.headerband__bild.ist-quer             { grid-column: 2; }
+
+.headerband__bild img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.headerband__bild figcaption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 2.25rem 1rem 0.8rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #fff;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0));
+}
+
+@media (max-width: 860px) {
+  /* Zwei Spalten, jedes Bild eine Zelle -- die Hochformate behalten ihr
+     Verhaeltnis, die Querformate ihres. */
+  .headerband { grid-template-columns: 1fr 1fr; grid-template-rows: auto; height: auto; }
+  .headerband__bild.ist-hoch:first-child,
+  .headerband__bild.ist-hoch:last-child,
+  .headerband__bild.ist-quer { grid-column: auto; grid-row: auto; }
+  .headerband__bild.ist-hoch { aspect-ratio: 2 / 3; }
+  .headerband__bild.ist-quer { aspect-ratio: 3 / 2; }
+}
+
+@media (max-width: 460px) {
+  .headerband { grid-template-columns: 1fr; }
+}
+
 /* === Zimmerschau ========================================================== */
 
 /* Drei Hochformate, versetzt gehaengt. Der Versatz ist der Grund, warum das

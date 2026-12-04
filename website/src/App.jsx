@@ -9,6 +9,7 @@ import {
   IBE,
   KONTAKT,
   anfrageHref,
+  HEADER_BILDER,
   ZIMMERTYPEN,
   ZIMMER_BILDER,
   ZIMMER_BILDER_HINWEIS,
@@ -231,6 +232,20 @@ export default function App() {
           </div>
           <p className="hero__cue" aria-hidden="true">{ui.weiterscrollen}</p>
         </section>
+
+        <div className="headerband" data-reveal>
+          {HEADER_BILDER.map((b, i) => (
+            <figure
+              className={`headerband__bild ${b.hoch ? "ist-hoch" : "ist-quer"}`}
+              key={b.src}
+              data-tiefe={String((i % 3) + 1)}
+              data-kippen="5"
+            >
+              <img src={b.src} alt={t(b.alt)} loading="lazy" />
+              <figcaption>{t(b.titel)}</figcaption>
+            </figure>
+          ))}
+        </div>
 
         <section id="wohnen" className="stay" data-pin-section>
           <div className="stay__pin">

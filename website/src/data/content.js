@@ -84,6 +84,38 @@ export const ZIMMER_BILDER = [
   },
 ];
 
+/**
+ * Bildband direkt unter dem Header. Die Reihenfolge erzaehlt den Aufenthalt:
+ * ankommen, fruehstuecken, oben stehen, anstossen. Hoch- und Querformate
+ * liegen in verschiedenen Rastern, damit keines beschnitten werden muss.
+ */
+export const HEADER_BILDER = [
+  {
+    src: "/img/header/ankunft.jpg",
+    hoch: true,
+    titel: { de: "Ankommen", en: "Arriving" },
+    alt: { de: "Gast mit Koffer öffnet die Zimmertür mit dem Telefon", en: "A guest with a suitcase opening the room door with their phone" },
+  },
+  {
+    src: "/img/header/fruehstueck.jpg",
+    hoch: false,
+    titel: { de: "Frühstück", en: "Breakfast" },
+    alt: { de: "Teller wird am Frühstücksbuffet gefüllt", en: "A plate being filled at the breakfast buffet" },
+  },
+  {
+    src: "/img/header/dachterrasse.jpg",
+    hoch: false,
+    titel: { de: "Dachterrasse", en: "Roof terrace" },
+    alt: { de: "Drei Gäste mit Getränken auf der Dachterrasse über den Dächern Wiens", en: "Three guests with drinks on the roof terrace above the rooftops of Vienna" },
+  },
+  {
+    src: "/img/header/anstossen.jpg",
+    hoch: true,
+    titel: { de: "Feierabend", en: "End of the day" },
+    alt: { de: "Zwei Gäste stoßen auf der Dachterrasse an", en: "Two guests raising a toast on the roof terrace" },
+  },
+];
+
 export const ZIMMERTYPEN = [
   {
     id: "apartmentzimmer",
