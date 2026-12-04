@@ -483,3 +483,29 @@ Lehnt die Schnittstelle ab, zeichnet Angular eine eigene Fehlerbox
 (`.ibe-load-error`). Die ist per CSS verborgen und zählt in `App.jsx`
 ausdrücklich **nicht** als gestartete Maske — an ihrer Stelle steht der Weg
 über die Anfrage.
+
+## Nachtrag 7 — Kopfbilder: Diashow statt Band (04.12.2026)
+
+Die vier Kopfbilder lagen zuerst als schmales Band nebeneinander. In einem
+Band von rund 1100 px Breite bleiben pro Bild keine 270 px — ein Hochformat
+wird darin auf einen Streifen beschnitten, und weil die Dateien zusätzlich
+auf 1400 px und Qualität 82 herunterexportiert waren, war die Kompression
+sichtbar. Beides zusammen hat die Bilder billig aussehen lassen.
+
+Jetzt:
+
+- **Eine Diashow**, ein Bild groß in der rechten Hero-Spalte. Alle fünf
+  Sekunden wird überblendet (Deckkraft, nicht Quellwechsel — das läuft auf
+  dem Compositor und ruckelt nicht). Pfeile und Punkte zum Weiterklicken,
+  Pause beim Darüberfahren, Stillstand bei reduzierter Bewegung.
+- **Neu exportiert** aus den Originalen: 2000 px lange Kante, Qualität 90,
+  volles Farb-Sampling (4:4:4), leichtes Nachschärfen. Zusammen 1,6 MB für
+  vier Bilder; nur das erste lädt sofort, die übrigen faul.
+- **Rahmen nach Gerät:** am Desktop trägt die feste Hero-Höhe die Bühne,
+  unter 1100 px ein 4:3-Rahmen, unter 700 px ein quadratischer. Quadratisch
+  deshalb, weil Hoch- und Querformate im selben Rahmen liegen — ein
+  Querformat-Rahmen würde die Hochformate köpfen und umgekehrt.
+
+Regel für künftige Bilder: Ein Bild, das groß gezeigt wird, braucht
+mindestens die doppelte Anzeigebreite in Pixeln. Lieber ein Bild groß als
+vier klein.
