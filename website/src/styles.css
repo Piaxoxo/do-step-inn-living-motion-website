@@ -401,6 +401,7 @@ section {
 }
 
 .hero {
+  position: relative;
   min-height: 100svh;
   display: grid;
   grid-template-columns: 1fr;
@@ -1201,7 +1202,41 @@ section {
 
 /* === Diashow im Header ==================================================== */
 
-.hero__schau { min-width: 0; }
+/* Vollbreit ohne transform: ein transform wuerde hier einen Bezugsrahmen
+   aufspannen und die fixierten Schichten der Seite zerreissen. */
+.hero__grund {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  margin-left: calc(50% - 50vw);
+  width: 100vw;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Der Schleier liegt links am dichtesten, weil dort die Schlagzeile steht. */
+.hero__grund::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background:
+    linear-gradient(100deg,
+      rgba(255, 255, 255, 0.95) 0%,
+      rgba(255, 255, 255, 0.9) 34%,
+      rgba(255, 255, 255, 0.64) 68%,
+      rgba(255, 255, 255, 0.52) 100%),
+    linear-gradient(180deg,
+      rgba(255, 255, 255, 0.82) 0%,
+      rgba(255, 255, 255, 0) 22%,
+      rgba(255, 255, 255, 0) 64%,
+      var(--paper) 100%);
+}
+
+.hero__text {
+  position: relative;
+  z-index: 1;
+}
 
 .diashow {
   display: grid;
@@ -1295,14 +1330,40 @@ section {
 
 .diashow__punkt.ist-da { background: var(--mint-deep); transform: scale(1.35); }
 
+/* Als Hintergrund: kein Rahmen, keine Rundung, kein Raster -- nur Flaeche. */
+.diashow--grund,
+.diashow--grund .diashow__buehne {
+  gap: 0;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.diashow--grund { grid-template-rows: 100%; }
+
+/* Der Wechsel darf hier weicher sein als in der angeklickten Schau. */
+.diashow--grund .diashow__bild { transition: opacity 1.4s ease; }
+
 /* Ohne zweite Spalte traegt das Seitenverhaeltnis die Hoehe. Quadratisch auf
    dem Telefon, weil Hoch- und Querformate im selben Rahmen liegen. */
 @media (max-width: 1099px) {
-  .diashow__buehne { aspect-ratio: 4 / 3; }
+  .diashow:not(.diashow--grund) .diashow__buehne { aspect-ratio: 4 / 3; }
 }
 
 @media (max-width: 700px) {
-  .diashow__buehne { aspect-ratio: 1 / 1; }
+  .diashow:not(.diashow--grund) .diashow__buehne { aspect-ratio: 1 / 1; }
+
+  /* Am Telefon steht die Schrift ueber der ganzen Breite, der Schleier
+     muss also ueberall tragen, nicht nur links. */
+  .hero__grund::after {
+    background:
+      linear-gradient(180deg,
+        rgba(255, 255, 255, 0.9) 0%,
+        rgba(255, 255, 255, 0.89) 48%,
+        rgba(255, 255, 255, 0.92) 80%,
+        var(--paper) 100%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1708,16 +1769,10 @@ section[id] {
   min-width: 0;
 }
 
-/* Ab hier ist Platz fuer beides nebeneinander: die Schlagzeile traegt links,
-   die Bilder stehen rechts daneben, statt darunter wegzurutschen. */
+/* Die Bilder liegen jetzt dahinter, nicht daneben. Begrenzt wird nur der
+   Textblock -- ueber die volle Breite gesetzte Zeilen liest niemand gern. */
 @media (min-width: 1100px) {
-  .hero {
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-    align-items: center;
-    gap: clamp(2rem, 4vw, 4rem);
-  }
-  .hero__schau { height: min(66vh, 580px); }
-  .hero__title { font-size: clamp(3rem, 6.2vw, 6rem); }
+  .hero__text { max-width: 58ch; }
 }
 
 .hero > * {

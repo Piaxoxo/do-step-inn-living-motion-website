@@ -509,3 +509,15 @@ Jetzt:
 Regel für künftige Bilder: Ein Bild, das groß gezeigt wird, braucht
 mindestens die doppelte Anzeigebreite in Pixeln. Lieber ein Bild groß als
 vier klein.
+
+**Noch am selben Tag umgestellt:** Die Diashow steht nicht mehr als Kachel
+neben der Schlagzeile, sondern vollflächig dahinter, und läuft schneller
+(2,6 Sekunden statt 5) und ohne Bedienelemente durch — ein Hintergrund,
+den man ansieht, nicht bedient.
+
+Dafür liegt ein weißer Schleier über den Bildern, links dichter als rechts,
+weil dort die Schlagzeile steht; am Telefon gleichmäßig, weil die Schrift
+dort über die ganze Breite läuft. Gemessen am schlechtesten Bildpunkt hinter
+der Schrift, über alle vier Bilder: Kontrast nie unter 11:1 (gefordert sind
+4,5:1). Der Schleier endet unten in Papierweiß, damit der Übergang in den
+ersten Abschnitt nicht als Kante sichtbar wird.

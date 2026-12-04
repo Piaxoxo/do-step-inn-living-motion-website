@@ -222,6 +222,12 @@ export default function App() {
       {istHome ? (
       <main className="page">
         <section id="home" className="hero">
+          {/* Die Kopfbilder laufen als Hintergrund hinter der Schlagzeile.
+              Der Schleier darueber ist kein Schmuck: die Schrift ist dunkel
+              und muss ueber jedem Bild lesbar bleiben. */}
+          <div className="hero__grund" aria-hidden="true">
+            <Diashow bilder={HEADER_BILDER} takt={2600} steuerung={false} />
+          </div>
           <div className="hero__text">
           <p className="eyebrow" data-reveal>{ui.heroEyebrow}</p>
           <h1 className="hero__title" data-reveal data-maske>
@@ -233,9 +239,6 @@ export default function App() {
             <a className="btn btn--ghost" href="#preise">{ui.preisBerechnen}</a>
           </div>
           <p className="hero__cue" aria-hidden="true">{ui.weiterscrollen}</p>
-          </div>
-          <div className="hero__schau" data-reveal>
-            <Diashow bilder={HEADER_BILDER} />
           </div>
         </section>
 

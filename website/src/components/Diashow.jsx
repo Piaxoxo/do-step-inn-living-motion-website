@@ -12,7 +12,7 @@ const TAKT = 5000;
  * Bei reduzierter Bewegung steht sie still und zeigt das erste Bild; gewechselt
  * wird dann nur noch von Hand.
  */
-export default function Diashow({ bilder }) {
+export default function Diashow({ bilder, takt = TAKT, steuerung = true }) {
   const t = useT();
   const [i, setI] = useState(0);
   const [pausiert, setPausiert] = useState(false);
@@ -22,21 +22,24 @@ export default function Diashow({ bilder }) {
 
   useEffect(() => {
     if (pausiert || ruhig.current || bilder.length < 2) return;
-    const uhr = setInterval(() => setI((n) => (n + 1) % bilder.length), TAKT);
+    const uhr = setInterval(() => setI((n) => (n + 1) % bilder.length), takt);
     return () => clearInterval(uhr);
-  }, [pausiert, bilder.length]);
+  }, [pausiert, bilder.length, takt]);
 
   const weiter = (schritt) =>
     setI((n) => (n + schritt + bilder.length) % bilder.length);
 
+  const anhalten = steuerung
+    ? {
+        onMouseEnter: () => setPausiert(true),
+        onMouseLeave: () => setPausiert(false),
+        onFocusCapture: () => setPausiert(true),
+        onBlurCapture: () => setPausiert(false),
+      }
+    : {};
+
   return (
-    <div
-      className="diashow"
-      onMouseEnter={() => setPausiert(true)}
-      onMouseLeave={() => setPausiert(false)}
-      onFocusCapture={() => setPausiert(true)}
-      onBlurCapture={() => setPausiert(false)}
-    >
+    <div className={`diashow ${steuerung ? "" : "diashow--grund"}`} {...anhalten}>
       <div className="diashow__buehne">
         {bilder.map((b, n) => (
           <figure
@@ -51,11 +54,12 @@ export default function Diashow({ bilder }) {
               fetchPriority={n === 0 ? "high" : undefined}
               draggable="false"
             />
-            <figcaption>{t(b.titel)}</figcaption>
+            {steuerung && <figcaption>{t(b.titel)}</figcaption>}
           </figure>
         ))}
       </div>
 
+      {steuerung && (
       <div className="diashow__steuerung">
         <button type="button" className="diashow__pfeil" onClick={() => weiter(-1)}
                 aria-label="Vorheriges Bild">‹</button>
@@ -75,6 +79,7 @@ export default function Diashow({ bilder }) {
         <button type="button" className="diashow__pfeil" onClick={() => weiter(1)}
                 aria-label="Nächstes Bild">›</button>
       </div>
+      )}
     </div>
   );
 }
