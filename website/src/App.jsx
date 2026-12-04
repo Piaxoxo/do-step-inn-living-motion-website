@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { initMotion, scrolleZu } from "./motion.js";
 import Preisrechner from "./components/Preisrechner.jsx";
+import Diashow from "./components/Diashow.jsx";
 import { SpracheContext, t as uebersetze, UI } from "./i18n.js";
 import { useRoute } from "./router.js";
 import { Link } from "./components/Link.jsx";
@@ -233,18 +234,8 @@ export default function App() {
           </div>
           <p className="hero__cue" aria-hidden="true">{ui.weiterscrollen}</p>
           </div>
-        <div className="headerband" data-reveal>
-            {HEADER_BILDER.map((b, i) => (
-              <figure
-                className={`headerband__bild ${b.hoch ? "ist-hoch" : "ist-quer"}`}
-                key={b.src}
-                data-tiefe={String((i % 3) + 1)}
-                data-kippen="5"
-              >
-                <img src={b.src} alt={t(b.alt)} loading="lazy" />
-                <figcaption>{t(b.titel)}</figcaption>
-              </figure>
-            ))}
+          <div className="hero__schau" data-reveal>
+            <Diashow bilder={HEADER_BILDER} />
           </div>
         </section>
 

@@ -1199,73 +1199,114 @@ section {
   border-radius: 18px;
 }
 
-/* === Bildband unter dem Header ============================================ */
+/* === Diashow im Header ==================================================== */
 
-/* Drei Spalten: links und rechts je ein Hochformat, in der Mitte zwei
-   Querformate uebereinander. So wird kein Bild in ein fremdes Seitenverhaeltnis
-   gezwungen und nichts Wesentliches abgeschnitten. */
-.headerband {
+.hero__schau { min-width: 0; }
+
+.diashow {
   display: grid;
-  grid-template-columns: 1fr 1.25fr 1fr;
-  grid-template-rows: repeat(2, 1fr);
-  gap: clamp(0.7rem, 1.6vw, 1.25rem);
-  margin: 0;
-  padding: 0;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 0.9rem;
+  height: 100%;
   min-width: 0;
-  /* Ohne feste Hoehe haetten die 1fr-Zeilen nichts, woran sie sich messen --
-     das Band waere null Pixel hoch. */
-  height: clamp(360px, 46vw, 620px);
-  perspective: 1500px;
 }
 
-.headerband__bild {
+/* Alle Bilder liegen uebereinander; gewechselt wird ueber die Deckkraft.
+   Ein Raster mit einer Zelle haelt sie dafuer deckungsgleich. */
+.diashow__buehne {
   position: relative;
-  margin: 0;
-  min-width: 0;
+  display: grid;
+  grid-template-areas: "stapel";
+  grid-template-rows: minmax(0, 1fr);
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border-radius: 20px;
   overflow: hidden;
-  border-radius: 18px;
   border: 1px solid var(--line-soft);
   background: var(--sand);
-  transform-style: preserve-3d;
-  will-change: transform;
 }
 
-/* Die Hochformate tragen je eine volle Spalte ueber beide Zeilen. */
-.headerband__bild.ist-hoch:first-child { grid-column: 1; grid-row: 1 / span 2; }
-.headerband__bild.ist-hoch:last-child  { grid-column: 3; grid-row: 1 / span 2; }
-.headerband__bild.ist-quer             { grid-column: 2; }
+.diashow__bild {
+  grid-area: stapel;
+  position: relative;
+  margin: 0;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+  pointer-events: none;
+}
 
-.headerband__bild img {
+.diashow__bild.ist-da { opacity: 1; pointer-events: auto; }
+
+.diashow__bild img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   display: block;
 }
 
-.headerband__bild figcaption {
+.diashow__bild figcaption {
   position: absolute;
   inset: auto 0 0 0;
-  padding: 2.25rem 1rem 0.8rem;
-  font-size: 0.75rem;
+  padding: 3rem 1.2rem 1rem;
+  font-size: 0.78rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #fff;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0));
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0));
 }
 
-@media (max-width: 860px) {
-  /* Zwei Spalten, jedes Bild eine Zelle -- die Hochformate behalten ihr
-     Verhaeltnis, die Querformate ihres. */
-  .headerband { grid-template-columns: 1fr 1fr; grid-template-rows: auto; height: auto; }
-  .headerband__bild.ist-hoch:first-child,
-  .headerband__bild.ist-hoch:last-child,
-  .headerband__bild.ist-quer { grid-column: auto; grid-row: auto; }
-  .headerband__bild.ist-hoch { aspect-ratio: 2 / 3; }
-  .headerband__bild.ist-quer { aspect-ratio: 3 / 2; }
+.diashow__steuerung {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
 }
 
-@media (max-width: 460px) {
-  .headerband { grid-template-columns: 1fr; }
+.diashow__pfeil {
+  border: 1px solid var(--line-soft);
+  background: transparent;
+  color: var(--ink-soft);
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.diashow__pfeil:hover,
+.diashow__pfeil:focus-visible { background: var(--mint-deep); color: #fff; }
+
+.diashow__punkte { display: flex; gap: 0.45rem; }
+
+.diashow__punkt {
+  width: 0.5rem;
+  height: 0.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--line-soft);
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.diashow__punkt.ist-da { background: var(--mint-deep); transform: scale(1.35); }
+
+/* Ohne zweite Spalte traegt das Seitenverhaeltnis die Hoehe. Quadratisch auf
+   dem Telefon, weil Hoch- und Querformate im selben Rahmen liegen. */
+@media (max-width: 1099px) {
+  .diashow__buehne { aspect-ratio: 4 / 3; }
+}
+
+@media (max-width: 700px) {
+  .diashow__buehne { aspect-ratio: 1 / 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .diashow__bild { transition: none; }
 }
 
 /* === Zimmerschau ========================================================== */
@@ -1675,11 +1716,7 @@ section[id] {
     align-items: center;
     gap: clamp(2rem, 4vw, 4rem);
   }
-  .hero .headerband {
-    margin: 0;
-    padding: 0;
-    height: min(64vh, 560px);
-  }
+  .hero__schau { height: min(66vh, 580px); }
   .hero__title { font-size: clamp(3rem, 6.2vw, 6rem); }
 }
 
