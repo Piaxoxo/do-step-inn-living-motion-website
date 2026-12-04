@@ -221,6 +221,7 @@ export default function App() {
       {istHome ? (
       <main className="page">
         <section id="home" className="hero">
+          <div className="hero__text">
           <p className="eyebrow" data-reveal>{ui.heroEyebrow}</p>
           <h1 className="hero__title" data-reveal data-maske>
             {ui.heroTitel[0]}<br />{ui.heroTitel[1]}
@@ -231,21 +232,22 @@ export default function App() {
             <a className="btn btn--ghost" href="#preise">{ui.preisBerechnen}</a>
           </div>
           <p className="hero__cue" aria-hidden="true">{ui.weiterscrollen}</p>
+          </div>
+        <div className="headerband" data-reveal>
+            {HEADER_BILDER.map((b, i) => (
+              <figure
+                className={`headerband__bild ${b.hoch ? "ist-hoch" : "ist-quer"}`}
+                key={b.src}
+                data-tiefe={String((i % 3) + 1)}
+                data-kippen="5"
+              >
+                <img src={b.src} alt={t(b.alt)} loading="lazy" />
+                <figcaption>{t(b.titel)}</figcaption>
+              </figure>
+            ))}
+          </div>
         </section>
 
-        <div className="headerband" data-reveal>
-          {HEADER_BILDER.map((b, i) => (
-            <figure
-              className={`headerband__bild ${b.hoch ? "ist-hoch" : "ist-quer"}`}
-              key={b.src}
-              data-tiefe={String((i % 3) + 1)}
-              data-kippen="5"
-            >
-              <img src={b.src} alt={t(b.alt)} loading="lazy" />
-              <figcaption>{t(b.titel)}</figcaption>
-            </figure>
-          ))}
-        </div>
 
         <section id="wohnen" className="stay" data-pin-section>
           <div className="stay__pin">

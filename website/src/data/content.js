@@ -372,11 +372,6 @@ export const GEMEINSCHAFT_BILDER = [
     titel: { de: "Gemeinschaftsküche", en: "Shared kitchen" },
     alt: { de: "Küche mit Ziegelwand, Arbeitsflächen aus Edelstahl, Töpfen, Mikrowelle und Dunstabzug", en: "Kitchen with brick wall, stainless steel counters, pots, microwave and extractor hood" },
   },
-  {
-    src: "/img/haus/kueche-tisch.jpg",
-    titel: { de: "Platz zum Essen", en: "Somewhere to eat" },
-    alt: { de: "Hoher Gemeinschaftstisch mit Stühlen neben Kochfeld und Spüle", en: "A high communal table with chairs beside the hob and sink" },
-  },
 ];
 
 export const AUSSTATTUNG_TEXT = {
