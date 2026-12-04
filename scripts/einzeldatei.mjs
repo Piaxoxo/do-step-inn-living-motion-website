@@ -8,6 +8,7 @@
  */
 import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
+import { begrenze, VORSPANN, NACHSPANN } from "./einbettung.mjs";
 
 const DIST = "website/dist";
 const MEDIEN = process.env.MEDIEN ?? "https://do-step-inn-living-web.vercel.app";
@@ -30,7 +31,14 @@ const absolut = (text) => {
 };
 
 const js = absolut(readFileSync(join(DIST, "assets", jsName), "utf8"));
-const css = absolut(readFileSync(join(DIST, "assets", cssName), "utf8"));
+
+// Die Datei landet in einer fremden Seite (WordPress/Elementor). Dort gilt das
+// Stylesheet nicht allein, also wird es auf unseren Baum begrenzt und die
+// Seite bricht aus der Inhaltsspalte des Themes aus -- siehe einbettung.mjs.
+// Der Einbettungsblock steht ganz am Ende: bei gleichem Gewicht gewinnt die
+// spaetere Regel, und er muss die begrenzten Grundregeln ueberschreiben
+// koennen (etwa `margin:0`, das sonst den Ausbruch aus der Spalte zuruecknimmt).
+const css = VORSPANN + begrenze(absolut(readFileSync(join(DIST, "assets", cssName), "utf8"))) + NACHSPANN;
 let html = readFileSync(join(DIST, "index.html"), "utf8");
 
 html = html
@@ -58,4 +66,7 @@ console.log(`${ZIEL}  ${kb.toFixed(0)} KB`);
 console.log(`Medien von: ${MEDIEN}`);
 for (const muss of ["__DSIL_EINZELDATEI", "ibe.uphotel.agency", MEDIEN + "/bg.mp4"])
   console.log((html.includes(muss) ? "  ok   " : "  FEHLT") + "  " + muss);
+for (const muss of ["#root h1", "#root .hero", "margin-left:calc(50% - 50vw)"])
+  console.log((html.includes(muss) ? "  ok   " : "  FEHLT") + "  " + muss);
+console.log((/[^t](^|[},])h1\s*,/.test(html) ? "  WARNUNG: unbegrenzte h1-Regel" : "  ok     keine unbegrenzten Grundregeln"));
 console.log("  " + (/(src|href)="\/(?!\/)/.test(html) ? "WARNUNG: absolute Wurzelpfade uebrig" : "ok     keine Wurzelpfade uebrig"));

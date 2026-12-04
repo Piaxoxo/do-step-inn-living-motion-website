@@ -521,3 +521,41 @@ dort über die ganze Breite läuft. Gemessen am schlechtesten Bildpunkt hinter
 der Schrift, über alle vier Bilder: Kontrast nie unter 11:1 (gefordert sind
 4,5:1). Der Schleier endet unten in Papierweiß, damit der Übergang in den
 ersten Abschnitt nicht als Kante sichtbar wird.
+
+## Nachtrag 8 — Warum die Seite in WordPress zu klein aussah (04.12.2026)
+
+Die eingefügte Seite füllte den Bildschirm nicht und sah stellenweise fremd
+aus. Vier Ursachen, alle in der Gastseite, keine davon in der Seite selbst:
+
+1. **Elementor hält den Inhalt in einer Spalte.** Der HTML-Baustein steckt in
+   einem „boxed container" mit `max-width: 1140px`. Bei 1440 px Fenster blieben
+   links und rechts je 150 px leer — genau der Eindruck „zu klein".
+2. **Astra verkleinert die Schriftbasis.** Am Telefon setzt das Theme
+   `html { font-size: 91,2 % }`. Weil unser gesamtes Maß in rem steht, kam die
+   Seite dort um knapp ein Zehntel geschrumpft heraus — jede Schrift, jeder
+   Abstand, jede Schaltfläche.
+3. **Das Theme gewinnt bei gleichem Gewicht.** Unsere Regeln standen nackt auf
+   `h1`, die von Astra unter `.elementor-kit-4506 h1`. Eine Klasse wiegt mehr
+   als ein Element, also setzte sich die Theme-Schrift durch: die Schlagzeile
+   kam in DM Sans statt Playfair Display heraus, in Dunkelblau statt Schwarz.
+4. **Kopf und Fuß der WordPress-Seite standen noch da.** Der Kopf schob den
+   Inhalt um 90 px nach unten und ließ seine Telefonnummer durch unsere Leiste
+   schimmern.
+
+Die Einzeldatei bringt jetzt drei Schichten mit (`scripts/einbettung.mjs`):
+
+- **Vorspann** — fängt ab, was das Theme nackten Elementen aufdrückt.
+- **Unser Stylesheet, auf `#root` begrenzt.** Jede Regel bekommt beim Bau
+  `#root` davor. Das wiegt schwerer als jede Klassenregel des Themes und sperrt
+  die Seite zugleich auf unseren Baum ein — sie färbt nicht mehr auf den Rest
+  der WordPress-Seite ab.
+- **Nachspann** — Ausbruch aus der Spalte (`margin-left: calc(50% - 50vw)`),
+  Schriftbasis zurück auf 100 %, Theme-Kopf und -Fuß ausgeblendet.
+
+Geprüft wurde gegen eine Kopie der echten WordPress-Seite, in die die neue
+Datei an die Stelle der alten eingesetzt wurde. Verglichen über 24 Elemente und
+31 Eigenschaften gegen die Vercel-Fassung: von 27 Abweichungen am Rechner und
+119 am Telefon blieben je 4 — und die sind gewollt (der Ausbruchblock selbst).
+
+Für künftige Einbettungen: Diese Datei gilt in einer fremden Seite nie allein.
+Wer sie ändert, muss sie gegen die Gastseite prüfen, nicht nur gegen Vercel.

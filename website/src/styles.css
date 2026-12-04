@@ -962,6 +962,10 @@ section {
 
 .stepper input {
   font: inherit;
+  /* Ausdruecklich gesetzt, nicht dem Browser ueberlassen: in eine fremde Seite
+     eingebettet polstert deren Theme sonst das Feld auf fast die doppelte
+     Hoehe auf. */
+  padding: 1px 2px;
   font-variant-numeric: tabular-nums;
   width: 3.5rem;
   text-align: center;
