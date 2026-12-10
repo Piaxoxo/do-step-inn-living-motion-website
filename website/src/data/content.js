@@ -153,8 +153,8 @@ export const ZIMMERTYPEN = [
     name: { de: "Mini-Apartment", en: "Mini-Apartment" },
     kern: { de: "Eigene Küche", en: "Own kitchen" },
     text: {
-      de: "Eigene Einheit mit Bad, WC und kleiner Küche.",
-      en: "These entities are equipped with bathroom, toilet and a small kitchen",
+      de: "Smarte Wohnung mit Dusche, WC und Kitchenette.",
+      en: "A smart flat with shower, toilet and kitchenette.",
     },
   },
   {
