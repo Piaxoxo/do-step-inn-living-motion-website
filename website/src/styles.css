@@ -1135,11 +1135,19 @@ section {
 
 .ausstattung__bilder:has(> :only-child) .ausstattung__bild { max-width: 26rem; }
 
+/* Am Telefon untereinander: zwei Bilder nebeneinander waeren dort keine
+   140 px breit und zeigten von der Kueche nichts mehr. */
+@media (max-width: 700px) {
+  .ausstattung__bilder { grid-template-columns: 1fr; }
+}
+
 .ausstattung__bild {
   position: relative;
   margin: 0;
   min-width: 0;
-  aspect-ratio: 3 / 4;
+  /* Querformat, weil die Kuechenfotos querformatig sind -- ein hochkantiger
+     Rahmen haette ihnen links und rechts die halbe Kueche abgeschnitten. */
+  aspect-ratio: 3 / 2;
   overflow: hidden;
   border-radius: 16px;
   border: 1px solid var(--line-soft);

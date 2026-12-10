@@ -368,9 +368,20 @@ export const ZIELGRUPPEN = {
  */
 export const GEMEINSCHAFT_BILDER = [
   {
-    src: "/img/haus/kueche-arbeitsflaeche.jpg",
+    src: "/img/haus/kueche-ziegelwand.jpg",
     titel: { de: "Gemeinschaftsküche", en: "Shared kitchen" },
-    alt: { de: "Küche mit Ziegelwand, Arbeitsflächen aus Edelstahl, Töpfen, Mikrowelle und Dunstabzug", en: "Kitchen with brick wall, stainless steel counters, pots, microwave and extractor hood" },
+    alt: {
+      de: "Küche mit Ziegelwand: Induktionsfeld, Töpfe, Dunstabzug, Mikrowelle, Kaffeemaschine und Spüle",
+      en: "Kitchen with brick wall: induction hob, pots, extractor hood, microwave, coffee machine and sink",
+    },
+  },
+  {
+    src: "/img/haus/kueche-hell.jpg",
+    titel: { de: "Gemeinschaftsküche", en: "Shared kitchen" },
+    alt: {
+      de: "Helle Küche mit Induktionsfeld, Dunstabzug, Mikrowelle, Wasserkocher, Spüle und offenen Regalen",
+      en: "Bright kitchen with induction hob, extractor hood, microwave, kettle, sink and open shelves",
+    },
   },
 ];
 
