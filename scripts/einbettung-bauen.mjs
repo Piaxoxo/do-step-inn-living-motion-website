@@ -63,10 +63,74 @@ const schnipsel = `<link rel="preconnect" href="https://fonts.gstatic.com" cross
 writeFileSync(join(ZIEL, "schnipsel.html"), schnipsel);
 writeFileSync(join(WURZEL, "copy/wordpress-schnipsel.html"), schnipsel);
 
+/**
+ * Noch kuerzer: ein einziges Skript, das sich den Rest selbst holt.
+ *
+ * Der Grund ist nicht Schoenheit. Auf dem iPhone laesst sich in das Code-Feld
+ * des Seitenbaukastens nichts einsetzen -- das Einsetzen-Menue erscheint dort
+ * nicht. Was man nicht einsetzen kann, muss man tippen koennen, und eine Zeile
+ * tippt man. Alles andere baut dieses Skript dann selbst in die Seite.
+ *
+ * Es haengt seine Knoten vor sich selbst ein (document.currentScript), damit
+ * die Seite dort steht, wo der Baustein steht. Faellt currentScript aus, weil
+ * ein Baukasten das Skript nachtraeglich einhaengt, landet sie am Ende des
+ * Rumpfes -- das Stylesheet bricht ohnehin aus jeder Spalte aus.
+ */
+const starter = `(function () {
+  var basis = ${JSON.stringify(MEDIEN)};
+  var hier = document.currentScript;
+  function blatt(href) {
+    var l = document.createElement("link");
+    l.rel = "stylesheet";
+    l.href = href;
+    document.head.appendChild(l);
+  }
+  blatt("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap");
+  blatt("https://ibe.uphotel.agency/ibe.min.css");
+  blatt(basis + "/einbettung/app.css");
+
+  var wurzel = document.createElement("div");
+  wurzel.id = "root";
+  // Die Buchungsmaske ist eine Angular-Anwendung: ihr Skript sucht genau
+  // einmal nach <ibe-up>. Das Element muss also vorher dastehen.
+  var start = document.createElement("div");
+  start.id = "ibe-start";
+  start.setAttribute("style", "position:absolute;left:-9999px;top:0;width:1px;overflow:hidden");
+  start.innerHTML = '<ibe-up ibe-key="${IBE_SCHLUESSEL}" language="de"></ibe-up>';
+  var platz = hier && hier.parentNode;
+  if (platz) {
+    platz.insertBefore(wurzel, hier);
+    platz.insertBefore(start, hier);
+  } else {
+    document.body.appendChild(wurzel);
+    document.body.appendChild(start);
+  }
+
+  window.__DSIL_EINZELDATEI = true;
+
+  var maske = document.createElement("script");
+  maske.src = "https://ibe.uphotel.agency/ibe.min.js";
+  maske.onload = function () { window.__IBE_SKRIPT = true; };
+  maske.onerror = function () { window.__IBE_SKRIPT = false; };
+  document.body.appendChild(maske);
+
+  var app = document.createElement("script");
+  app.type = "module";
+  app.src = basis + "/einbettung/app.js";
+  document.body.appendChild(app);
+})();
+`;
+writeFileSync(join(DIST, "start.js"), starter);
+
+const eineZeile = `<script src="${MEDIEN}/start.js"></script>\n`;
+writeFileSync(join(WURZEL, "copy/wordpress-eine-zeile.html"), eineZeile);
+
 const kb = (t) => (Buffer.byteLength(t) / 1024).toFixed(0);
 console.log(`einbettung/app.css   ${kb(css)} KB`);
 console.log(`einbettung/app.js    ${kb(js)} KB`);
 console.log(`Schnipsel            ${kb(schnipsel)} KB  (${schnipsel.trim().split("\n").length} Zeilen)`);
+console.log(`start.js             ${kb(starter)} KB`);
+console.log(`Eine Zeile           ${eineZeile.trim().length} Zeichen`);
 for (const muss of ["#root h1", "margin-left:calc(50% - 50vw)"])
   console.log((css.includes(muss) ? "  ok   " : "  FEHLT") + "  " + muss);
 console.log("  " + (/(src|href)="\/(?!\/)/.test(js) ? "WARNUNG: Wurzelpfade im Bundle" : "ok     keine Wurzelpfade im Bundle"));
