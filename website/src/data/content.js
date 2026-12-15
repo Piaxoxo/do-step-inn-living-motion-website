@@ -100,7 +100,7 @@ export const HEADER_BILDER = [
     src: "/img/header/fruehstueck.jpg",
     hoch: false,
     titel: { de: "Frühstück", en: "Breakfast" },
-    alt: { de: "Teller wird am Frühstücksbuffet gefüllt", en: "A plate being filled at the breakfast buffet" },
+    alt: { de: "Teller wird beim Frühstück gefüllt", en: "A plate being filled at breakfast" },
   },
   {
     src: "/img/header/dachterrasse.jpg",
@@ -188,7 +188,10 @@ export const KATEGORIEN = [
 export const EXTRAS = [
   { id: "fruehstueck", preis: 10.8, proNacht: true,
     name: { de: "Frühstück", en: "Breakfast" },
-    detail: { de: "Buffet im InnSider, täglich 07:30–10:30", en: "Buffet at the InnSider, daily 7:30–10:30 am" } },
+    detail: {
+      de: "Im InnSider, Mo–Fr 07:30–10:00 · Wochenende und Feiertag 07:30–11:00",
+      en: "At the InnSider, Mon–Fri 7:30–10 am · weekends and public holidays 7:30–11 am",
+    } },
   { id: "abendessen", preis: 15.8, proNacht: true,
     name: { de: "Abendessen", en: "Dinner" },
     detail: { de: "Im InnSider, Mo–Fr 14:00–19:00", en: "At the InnSider, Mon–Fri 2–7 pm" } },
@@ -405,8 +408,8 @@ export const INNSIDER = {
     en: "The InnSider is a restaurant in its own right, here in the building — and where breakfast and half board take place.",
   },
   punkte: {
-    de: ["Frühstücksbuffet täglich 07:30–10:30", "Frühere Frühstückszeiten nach Absprache möglich", "Warme Küche Mo–Fr 11:00–19:00", "Konsumation auf Firmenrechnung möglich"],
-    en: ["Breakfast buffet daily 7:30–10:30 am", "Earlier breakfast by arrangement", "Hot food Mon–Fri 11 am – 7 pm", "Can be put on the company invoice"],
+    de: ["Frühstück Mo–Fr 07:30–10:00", "Wochenende und Feiertag 07:30–11:00", "Frühere Frühstückszeiten nach Absprache möglich", "Warme Küche Mo–Fr 11:00–19:00", "Konsumation auf Firmenrechnung möglich"],
+    en: ["Breakfast Mon–Fri 7:30–10 am", "Weekends and public holidays 7:30–11 am", "Earlier breakfast by arrangement", "Hot food Mon–Fri 11 am – 7 pm", "Can be put on the company invoice"],
   },
   bilder: [
     { src: "/img/innsider/innsider-vorspeise.jpg",     titel: { de: "Vorspeise",        en: "Starter" },        alt: { de: "Angerichtete Vorspeise im InnSider", en: "Plated starter at the InnSider" } },
