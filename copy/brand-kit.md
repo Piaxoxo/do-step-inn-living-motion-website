@@ -559,3 +559,38 @@ Datei an die Stelle der alten eingesetzt wurde. Verglichen über 24 Elemente und
 
 Für künftige Einbettungen: Diese Datei gilt in einer fremden Seite nie allein.
 Wer sie ändert, muss sie gegen die Gastseite prüfen, nicht nur gegen Vercel.
+
+## Nachtrag 9 — Einbetten ohne Einfügen (15.12.2026)
+
+Die Einzeldatei von 430 KB ließ sich im Code-Feld des Seitenbaukastens
+nicht einfügen. Auf dem iPhone kommt dort gar kein Einsetzen-Menü.
+
+Es gibt jetzt drei Wege, alle gleichwertig im Ergebnis:
+
+1. **Eine Zeile** — `copy/wordpress-eine-zeile.html`, 74 Zeichen. Lädt
+   `/start.js`, das sich Schriften, Stylesheets, den Wurzelknoten, das Element
+   der Buchungsmaske und die beiden Dateien unter `/einbettung/` selbst holt.
+   Notfalls abtippbar.
+2. **Dreizehn Zeilen** — `copy/wordpress-schnipsel.html`, 1 KB. Dasselbe,
+   aber ohne Umweg über ein Skript; nachvollziehbarer für jemanden, der in
+   die Seite schaut.
+3. **Die ganze Datei** — unverändert als Rückfallebene, wenn die Seite ohne
+   Verbindung zu Vercel auskommen muss.
+
+Der eigentliche Gewinn liegt nicht in der Länge: Weg 1 und 2 verweisen auf
+**feste Dateinamen**. Jede spätere Änderung ist nach dem nächsten Deploy von
+selbst drin — niemand muss noch einmal etwas einfügen. Dafür legt der Bau bei
+jedem Durchlauf `/einbettung/app.css` und `/einbettung/app.js` ab (siehe
+`scripts/einbettung-bauen.mjs`), und `website/vercel.json` setzt darauf
+`Access-Control-Allow-Origin` — ein Modul-Skript von fremder Herkunft wird
+ohne CORS gar nicht erst geladen.
+
+Preis dafür: Die Seite hängt an Vercel. Das tat sie schon vorher, Bilder und
+Film kamen immer von dort; neu ist, dass auch Gerüst und Aussehen von dort
+kommen.
+
+Geprüft gegen eine Kopie der echten WordPress-Seite, alle drei Wege im
+Vergleich: identisches Verhalten, volle Breite und kein Querlauf bei 1440,
+1024, 768, 390 und 320 px, Schrift und Farbe richtig, Hero bei 0, Diashow
+läuft, Küchenfotos laden, Film spult, Theme-Kopf ausgeblendet, keine
+JS-Fehler.
