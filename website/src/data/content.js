@@ -408,8 +408,8 @@ export const INNSIDER = {
     en: "The InnSider is a restaurant in its own right, here in the building — and where breakfast and half board take place.",
   },
   punkte: {
-    de: ["Frühstück Mo–Fr 07:30–10:00", "Samstag, Sonntag und Feiertag 07:30–11:00", "Geänderte Frühstückszeiten für Gruppen ab 15 Personen nach Absprache möglich", "Warme Küche Mo–Fr 11:00–19:00", "Konsumation auf Firmenrechnung möglich"],
-    en: ["Breakfast Mon–Fri 7:30–10 am", "Saturdays, Sundays and public holidays 7:30–11 am", "Different breakfast times for groups of 15 or more by arrangement", "Hot food Mon–Fri 11 am – 7 pm", "Can be put on the company invoice"],
+    de: ["Frühstück Mo–Fr 07:30–10:00", "Samstag, Sonntag und Feiertag 07:30–11:00", "Geänderte Frühstückszeiten für Gruppen ab 15 Personen nach Absprache möglich", "Warme Küche Mo–Fr 11:30–19:00", "Konsumation auf Firmenrechnung möglich"],
+    en: ["Breakfast Mon–Fri 7:30–10 am", "Saturdays, Sundays and public holidays 7:30–11 am", "Different breakfast times for groups of 15 or more by arrangement", "Hot food Mon–Fri 11:30 am – 7 pm", "Can be put on the company invoice"],
   },
   bilder: [
     { src: "/img/innsider/innsider-vorspeise.jpg",     titel: { de: "Vorspeise",        en: "Starter" },        alt: { de: "Angerichtete Vorspeise im InnSider", en: "Plated starter at the InnSider" } },
