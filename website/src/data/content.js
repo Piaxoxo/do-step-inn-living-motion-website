@@ -536,6 +536,22 @@ export const GEMEINSCHAFT_BILDER = [
       en: "Bright kitchen with induction hob, extractor hood, microwave, kettle, sink and open shelves",
     },
   },
+  {
+    src: "/img/haus/kueche-ziegel-weit.jpg",
+    titel: { de: "Kochen und spülen", en: "Cooking and washing up" },
+    alt: {
+      de: "Küche an der Ziegelwand: Induktionsfeld, Dunstabzug, Mikrowelle, Spüle mit Abtropfgitter und Wasserkocher",
+      en: "Kitchen along a brick wall: induction hob, extractor hood, microwave, sink with a drying rack and a kettle",
+    },
+  },
+  {
+    src: "/img/haus/kueche-ziegel-ecke.jpg",
+    titel: { de: "Kochstelle", en: "The hob" },
+    alt: {
+      de: "Kochstelle an der Ziegelwand mit Induktionsfeld, Dunstabzug, Mikrowelle an der Wand und Küchenwerkzeug an der Leiste",
+      en: "Hob against the brick wall with an extractor hood, a wall-mounted microwave and utensils on a rail",
+    },
+  },
 ];
 
 export const AUSSTATTUNG_TEXT = {

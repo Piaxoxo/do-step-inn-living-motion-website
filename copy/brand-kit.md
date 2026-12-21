@@ -625,3 +625,32 @@ die eine Gemeinschaftsküche zeigen und deshalb in keine Zimmerkarte gehören.
 
 Regel: Die Stapelbeschriftung des Betreibers beschreibt die Belegung, nicht den
 Zimmertyp. Bei neuen Fotos erst zuordnen lassen, dann einbauen.
+
+## Nachtrag 11 — Bilder anklicken, Unterschriften weg (21.12.2026)
+
+Die Fotos der Zimmertypen und der Ausstattung lassen sich anklicken und
+erscheinen gross über der Seite. Die Bildunterschriften sind dort entfallen.
+
+- **Vorschau ist ein Knopf**, kein Bild in einem `div`. Sonst wäre sie mit der
+  Tastatur nicht erreichbar. Der Knopf trägt den Titel des Bildes als
+  `aria-label`, das Bild selbst seinen Alternativtext.
+- **Gross geöffnet hängt das Bild per Portal direkt unter `#root`** — nicht in
+  der Karte. Die Zimmerkarten werden beim Darüberfahren gekippt, und ein
+  `transform` am Vorfahren nimmt jedem `position: fixed` darunter den Bezug
+  zum Fenster. In der Karte gerendert wäre die Lightbox mitgekippt und
+  beschnitten.
+- **Lenis wird angehalten**, solange ein Bild offen ist. `overflow: hidden` am
+  Rumpf reicht nicht: Lenis scrollt selbst und würde die Seite unter dem Bild
+  weiterziehen.
+- Escape und ein Klick daneben schliessen, die Pfeiltasten blättern durch die
+  Bilder derselben Karte, der Fokus springt beim Öffnen auf „Schliessen" und
+  beim Schliessen zurück auf das angeklickte Bild.
+- Für die grosse Ansicht liegt je Bild eine zweite Fassung mit 1800 px daneben
+  (`…-gross.jpg`). Sie wird erst geladen, wenn jemand das Bild öffnet; fehlt
+  sie, fällt die Ansicht auf die Vorschau zurück.
+
+Die Alternativtexte bleiben im Code — sie sind nicht sichtbar, aber sie sind
+das, was Screenreader vorlesen und was Suchmaschinen lesen.
+
+Nicht umgestellt sind die Zimmerschau und die InnSider-Galerie: dort stehen
+die Bildunterschriften weiter, und angeklickt werden kann nicht.

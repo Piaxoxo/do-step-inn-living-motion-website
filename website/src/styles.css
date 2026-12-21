@@ -1125,9 +1125,9 @@ section {
 
 .ausstattung__bilder {
   display: grid;
-  /* Automatisch so viele Spalten wie Bilder -- bei einem einzigen stuende
-     sonst eine leere Haelfte daneben. */
-  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  /* Zwei Spalten, damit vier Bilder als 2x2 stehen statt als Streifen aus
+     vier Briefmarken. Bei einem einzigen greift die Deckelung darunter. */
+  grid-template-columns: repeat(2, 1fr);
   gap: clamp(0.7rem, 1.5vw, 1.2rem);
   min-width: 0;
   perspective: 1200px;
@@ -1144,6 +1144,9 @@ section {
 .ausstattung__bild {
   position: relative;
   margin: 0;
+  padding: 0;
+  appearance: none;
+  cursor: zoom-in;
   min-width: 0;
   /* Querformat, weil die Kuechenfotos querformatig sind -- ein hochkantiger
      Rahmen haette ihnen links und rechts die halbe Kueche abgeschnitten. */
@@ -1157,19 +1160,6 @@ section {
 }
 
 .ausstattung__bild img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-.ausstattung__bild figcaption {
-  position: absolute;
-  inset: auto 0 0 0;
-  padding: 2.25rem 0.85rem 0.75rem;
-  font-size: 0.7rem;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: #fff;
-  /* Die Kueche ist warm und ungleichmaessig ausgeleuchtet -- ohne Verlauf
-     verschwindet die Zeile im hellen Holzboden am unteren Bildrand. */
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0));
-}
 
 @media (max-width: 860px) {
   .ausstattung { grid-template-columns: 1fr; }
@@ -1672,6 +1662,9 @@ section[id] {
 .typ__bild {
   position: relative;
   margin: 0;
+  padding: 0;
+  appearance: none;
+  cursor: zoom-in;
   min-width: 0;
   aspect-ratio: 3 / 2;
   overflow: hidden;
@@ -1685,17 +1678,6 @@ section[id] {
   height: 100%;
   object-fit: cover;
   display: block;
-}
-
-.typ__bild figcaption {
-  position: absolute;
-  inset: auto 0 0 0;
-  padding: 1.6rem 0.7rem 0.5rem;
-  font-size: 0.625rem;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: #fff;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0));
 }
 
 /* === Standorte ============================================================ */
@@ -2121,4 +2103,104 @@ section[id] {
   min-width: 0;
   overflow-wrap: anywhere;
   hyphens: auto;
+}
+
+/* === Lichtkasten ========================================================== */
+
+/* Liegt per Portal direkt unter #root, nicht in der Karte: die Karten werden
+   beim Darueberfahren gekippt, und ein `transform` am Vorfahren nimmt jedem
+   `position: fixed` darunter den Bezug zum Fenster. */
+.lichtkasten {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding: clamp(1rem, 4vw, 3rem);
+  background: rgba(16, 20, 19, 0.88);
+  backdrop-filter: blur(6px);
+  cursor: zoom-out;
+  animation: lichtAuf 0.22s ease;
+}
+
+.lichtkasten.ist-ruhig { animation: none; }
+
+@keyframes lichtAuf {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.lichtkasten__rahmen {
+  margin: 0;
+  max-width: min(100%, 1400px);
+  max-height: 100%;
+  cursor: default;
+  display: grid;
+}
+
+.lichtkasten__rahmen img {
+  max-width: 100%;
+  max-height: calc(100svh - 2 * clamp(1rem, 4vw, 3rem));
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 10px;
+  display: block;
+}
+
+.lichtkasten__zu,
+.lichtkasten__pfeil {
+  position: fixed;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  cursor: pointer;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  transition: background 0.2s ease;
+}
+
+.lichtkasten__zu:hover,
+.lichtkasten__pfeil:hover,
+.lichtkasten__zu:focus-visible,
+.lichtkasten__pfeil:focus-visible { background: rgba(255, 255, 255, 0.3); }
+
+.lichtkasten__zu {
+  top: clamp(0.6rem, 2vw, 1.2rem);
+  right: clamp(0.6rem, 2vw, 1.2rem);
+  width: 2.6rem;
+  height: 2.6rem;
+  font-size: 1.6rem;
+}
+
+.lichtkasten__pfeil {
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3rem;
+  height: 3rem;
+  font-size: 1.8rem;
+}
+
+.lichtkasten__pfeil--zurueck { left: clamp(0.4rem, 2vw, 1.5rem); }
+.lichtkasten__pfeil--vor { right: clamp(0.4rem, 2vw, 1.5rem); }
+
+.lichtkasten__zaehler {
+  position: fixed;
+  bottom: clamp(0.6rem, 2vw, 1.4rem);
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 560px) {
+  .lichtkasten__pfeil { width: 2.4rem; height: 2.4rem; font-size: 1.4rem; }
+  /* Am Telefon zaehlt jeder Millimeter: der Rand schrumpft, damit das Bild
+     wirklich gross wird und nicht nur etwas groesser als die Vorschau. */
+  .lichtkasten { padding: 0.5rem; }
+  .lichtkasten__rahmen img { max-height: calc(100svh - 1rem); }
 }

@@ -19,6 +19,18 @@ export function nachObenSpringen() {
  * schnappt dann sofort zurueck. Deshalb muss Lenis selbst springen.
  * Gibt zurueck, ob das Ziel gefunden wurde.
  */
+/**
+ * Haelt das weiche Scrollen an, solange ein Bild gross ueber der Seite liegt.
+ *
+ * `overflow: hidden` am Rumpf reicht dafuer nicht: Lenis scrollt selbst und
+ * wuerde die Seite unter dem Bild weiterziehen.
+ */
+export function lenisAnhalten(anhalten) {
+  if (!aktivesLenis) return;
+  if (anhalten) aktivesLenis.stop();
+  else aktivesLenis.start();
+}
+
 export function scrolleZu(auswahl) {
   const ziel = document.querySelector(auswahl);
   if (!ziel) return false;

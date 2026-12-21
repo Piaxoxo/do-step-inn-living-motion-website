@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { initMotion, scrolleZu } from "./motion.js";
 import Preisrechner from "./components/Preisrechner.jsx";
 import Diashow from "./components/Diashow.jsx";
+import Bildergruppe from "./components/Bildergruppe.jsx";
 import { SpracheContext, t as uebersetze, UI } from "./i18n.js";
 import { useRoute } from "./router.js";
 import { Link } from "./components/Link.jsx";
@@ -295,16 +296,7 @@ export default function App() {
                 <p className="produkt__kern">{t(z.kern)}</p>
                 <h3>{t(z.name)}</h3>
                 <p className="muted">{t(z.text)}</p>
-                {z.bilder && (
-                  <div className="typ__bilder">
-                    {z.bilder.map((b) => (
-                      <figure className="typ__bild" key={b.src}>
-                        <img src={b.src} alt={t(b.alt)} loading="lazy" />
-                        <figcaption>{t(b.titel)}</figcaption>
-                      </figure>
-                    ))}
-                  </div>
-                )}
+                {z.bilder && <Bildergruppe bilder={z.bilder} klasse="typ__bilder" kindKlasse="typ__bild" />}
               </article>
             ))}
           </div>
@@ -313,14 +305,7 @@ export default function App() {
               <p className="label">{ui.ausstattungTitel}</p>
               <p className="muted">{t(AUSSTATTUNG_TEXT)}</p>
             </div>
-            <div className="ausstattung__bilder">
-              {GEMEINSCHAFT_BILDER.map((b, i) => (
-                <figure className="ausstattung__bild" key={b.src} data-tiefe={String((i % 2) + 1)} data-kippen="5">
-                  <img src={b.src} alt={t(b.alt)} loading="lazy" />
-                  <figcaption>{t(b.titel)}</figcaption>
-                </figure>
-              ))}
-            </div>
+            <Bildergruppe bilder={GEMEINSCHAFT_BILDER} klasse="ausstattung__bilder" kindKlasse="ausstattung__bild" />
           </div>
         </section>
 
