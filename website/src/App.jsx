@@ -295,6 +295,16 @@ export default function App() {
                 <p className="produkt__kern">{t(z.kern)}</p>
                 <h3>{t(z.name)}</h3>
                 <p className="muted">{t(z.text)}</p>
+                {z.bilder && (
+                  <div className="typ__bilder">
+                    {z.bilder.map((b) => (
+                      <figure className="typ__bild" key={b.src}>
+                        <img src={b.src} alt={t(b.alt)} loading="lazy" />
+                        <figcaption>{t(b.titel)}</figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                )}
               </article>
             ))}
           </div>

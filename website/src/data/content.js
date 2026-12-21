@@ -156,6 +156,24 @@ export const ZIMMERTYPEN = [
       de: "Smarte Wohnung mit Dusche, WC und Kitchenette.",
       en: "A smart flat with shower, toilet and kitchenette.",
     },
+    bilder: [
+      {
+        src: "/img/zimmertypen/mini-raum.jpg",
+        titel: { de: "Wohnen", en: "Living" },
+        alt: {
+          de: "Mini-Apartment mit Doppelbett, Schreibtisch, TV, Kühlschrank im Regal und offener Badtür",
+          en: "Mini-apartment with double bed, desk, TV, fridge on the shelf and the bathroom door open",
+        },
+      },
+      {
+        src: "/img/zimmertypen/mini-bad.jpg",
+        titel: { de: "Bad", en: "Bathroom" },
+        alt: {
+          de: "Bad mit Duschkabine, Waschbecken und WC, Wände in Steinoptik",
+          en: "Bathroom with shower cubicle, washbasin and toilet, stone-look walls",
+        },
+      },
+    ],
   },
   {
     id: "mehrbettzimmer",
@@ -166,6 +184,40 @@ export const ZIMMERTYPEN = [
       de: "Zimmer für drei oder vier Personen. Mit Mini-Kühlschrank, TV und WLAN.",
       en: "Rooms for three or four people; equipped with mini fridge, TV and WiFi",
     },
+    bilder: [
+      {
+        src: "/img/zimmertypen/vierbett-raum.jpg",
+        titel: { de: "Vier Betten", en: "Four beds" },
+        alt: {
+          de: "Zimmer mit Stockbett und zwei Einzelbetten, gelbe Wände, Holzboden",
+          en: "Room with a bunk bed and two single beds, yellow walls, wooden floor",
+        },
+      },
+      {
+        src: "/img/zimmertypen/vierbett-betten.jpg",
+        titel: { de: "Am Fenster", en: "By the window" },
+        alt: {
+          de: "Dieselben vier Betten vom Fenster aus, mit Nachtkästchen und Jalousie",
+          en: "The same four beds seen from the window, with bedside tables and a blind",
+        },
+      },
+      {
+        src: "/img/zimmertypen/vierbett-vorraum.jpg",
+        titel: { de: "Vorraum", en: "Entrance" },
+        alt: {
+          de: "Vorraum mit offenen Schränken, Kleiderhaken, Kühlschrank und Gläsern auf dem Tablett",
+          en: "Entrance area with open wardrobes, coat hooks, a fridge and glasses on a tray",
+        },
+      },
+      {
+        src: "/img/zimmertypen/vierbett-bad.jpg",
+        titel: { de: "Bad", en: "Bathroom" },
+        alt: {
+          de: "Bad mit WC und Waschbecken, Wände in Steinoptik",
+          en: "Bathroom with toilet and washbasin, stone-look walls",
+        },
+      },
+    ],
   },
 ];
 

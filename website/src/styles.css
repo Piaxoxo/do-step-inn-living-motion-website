@@ -1657,6 +1657,47 @@ section[id] {
 
 .typ h3 { font-size: clamp(1.5rem, 2.4vw, 2rem); }
 
+/* Die Bilder eines Zimmertyps, nach demselben Muster wie die Ausstattungs-
+   bilder: Raster aus Rahmen, Bild deckend, Beschriftung im Verlauf darauf.
+   `auto-fit` mit `min(100%, …)` haelt sie auch in der schmalen Karte am
+   Telefon lesbar, statt sie auf Briefmarkengroesse zu teilen. */
+.typ__bilder {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+  gap: 0.6rem;
+  margin-top: 0.45rem;
+  min-width: 0;
+}
+
+.typ__bild {
+  position: relative;
+  margin: 0;
+  min-width: 0;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--line-soft);
+  background: var(--sand);
+}
+
+.typ__bild img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.typ__bild figcaption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 1.6rem 0.7rem 0.5rem;
+  font-size: 0.625rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #fff;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0));
+}
+
 /* === Standorte ============================================================ */
 
 .standorte { display: grid; gap: 2.5rem; }
