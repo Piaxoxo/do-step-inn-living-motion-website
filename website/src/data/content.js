@@ -126,6 +126,56 @@ export const ZIMMERTYPEN = [
       de: "Als Einzel-, Doppel- oder Zweibettzimmer verfügbar. Mit Mini-Kühlschrank, TV und WLAN. Dusche und WC liegen außerhalb des Zimmers und werden geteilt.",
       en: "Available as a single, double or twin room; equipped with mini fridge, TV and WiFi; shared shower and toilet facilities outside",
     },
+    bilder: [
+      {
+        src: "/img/zimmertypen/ap-vierbett.jpg",
+        titel: { de: "Vier Betten", en: "Four beds" },
+        alt: {
+          de: "Zimmer mit Stockbett und zwei Einzelbetten, gelbe Wände, Holzboden",
+          en: "Room with a bunk bed and two single beds, yellow walls, wooden floor",
+        },
+      },
+      {
+        src: "/img/zimmertypen/ap-vierbett-fenster.jpg",
+        titel: { de: "Am Fenster", en: "By the window" },
+        alt: {
+          de: "Dieselben vier Betten vom Fenster aus, mit Nachtkästchen und Jalousie",
+          en: "The same four beds seen from the window, with bedside tables and a blind",
+        },
+      },
+      {
+        src: "/img/zimmertypen/ap-fuenfbett.jpg",
+        titel: { de: "Mehr Betten", en: "More beds" },
+        alt: {
+          de: "Zimmer mit zwei Stockbetten, Fenster und Kühlschrank",
+          en: "Room with two bunk beds, a window and a fridge",
+        },
+      },
+      {
+        src: "/img/zimmertypen/ap-vorraum.jpg",
+        titel: { de: "Vorraum", en: "Entrance" },
+        alt: {
+          de: "Vorraum mit offenen Schränken, Kleiderhaken, Kühlschrank und Gläsern auf dem Tablett",
+          en: "Entrance area with open wardrobes, coat hooks, a fridge and glasses on a tray",
+        },
+      },
+      {
+        src: "/img/zimmertypen/ap-dusche.jpg",
+        titel: { de: "Dusche", en: "Shower" },
+        alt: {
+          de: "Duschkabine mit Waschbecken, Wände in Steinoptik",
+          en: "Shower cubicle with washbasin, stone-look walls",
+        },
+      },
+      {
+        src: "/img/zimmertypen/ap-wc.jpg",
+        titel: { de: "WC", en: "Toilet" },
+        alt: {
+          de: "WC mit Waschbecken, Wände in Steinoptik",
+          en: "Toilet with washbasin, stone-look walls",
+        },
+      },
+    ],
   },
   {
     id: "apartmentzimmer-hochbett",
@@ -136,6 +186,56 @@ export const ZIMMERTYPEN = [
       de: "Als Einzel- oder Zweibettzimmer mit zusätzlichem Hochbett. Mit Mini-Kühlschrank, TV und WLAN. Dusche und WC liegen außerhalb und werden geteilt.",
       en: "Available as a single or twin room with an additional loft bed; equipped with mini fridge, TV and WiFi; shared shower and toilet facilities outside",
     },
+    bilder: [
+      {
+        src: "/img/zimmertypen/hb-zimmer.jpg",
+        titel: { de: "Hochbett", en: "Loft bed" },
+        alt: {
+          de: "Zimmer mit Hochbett über dem Einzelbett, Leiter, Schrank und Kühlschrank",
+          en: "Room with a loft bed above the single bed, ladder, wardrobe and fridge",
+        },
+      },
+      {
+        src: "/img/zimmertypen/hb-hochbett.jpg",
+        titel: { de: "Drei Schlafplätze", en: "Three beds" },
+        alt: {
+          de: "Hochbett über zwei Einzelbetten, Leiter an der Wand",
+          en: "Loft bed above two single beds, ladder against the wall",
+        },
+      },
+      {
+        src: "/img/zimmertypen/hb-raum.jpg",
+        titel: { de: "Mit Schreibtisch", en: "With a desk" },
+        alt: {
+          de: "Hochbett, Einzelbett, Schreibtisch mit Hocker und TV",
+          en: "Loft bed, single bed, desk with a stool and a TV",
+        },
+      },
+      {
+        src: "/img/zimmertypen/hb-schrank.jpg",
+        titel: { de: "Schrank und TV", en: "Wardrobe and TV" },
+        alt: {
+          de: "Offener Schrank mit Kleiderbügeln und Kühlschrank, TV an der Wand",
+          en: "Open wardrobe with hangers and a fridge, TV on the wall",
+        },
+      },
+      {
+        src: "/img/zimmertypen/hb-dusche.jpg",
+        titel: { de: "Dusche", en: "Shower" },
+        alt: {
+          de: "Duschkabine mit Waschbecken, Wände in Steinoptik",
+          en: "Shower cubicle with washbasin, stone-look walls",
+        },
+      },
+      {
+        src: "/img/zimmertypen/hb-wc.jpg",
+        titel: { de: "WC", en: "Toilet" },
+        alt: {
+          de: "WC mit Waschbecken und Spiegel, Wände in Steinoptik",
+          en: "Toilet with washbasin and mirror, stone-look walls",
+        },
+      },
+    ],
   },
   {
     id: "hotelzimmer",
@@ -146,6 +246,56 @@ export const ZIMMERTYPEN = [
       de: "Als Einzel-, Doppel- oder Zweibettzimmer mit eigener Dusche und eigenem WC. Mit Mini-Kühlschrank, TV und WLAN.",
       en: "Available as a single, double or twin room with private shower and toilet; equipped with mini fridge, TV and WiFi",
     },
+    bilder: [
+      {
+        src: "/img/zimmertypen/hotel-zimmer.jpg",
+        titel: { de: "Doppelzimmer", en: "Double room" },
+        alt: {
+          de: "Helles Dachzimmer mit Doppelbett, Nachtkästchen und Fenster über die Dächer",
+          en: "Bright attic room with a double bed, bedside tables and a window over the rooftops",
+        },
+      },
+      {
+        src: "/img/zimmertypen/hotel-doppel.jpg",
+        titel: { de: "Mit eigenem Bad", en: "With a private bathroom" },
+        alt: {
+          de: "Zimmer mit Doppelbett, Schreibtisch, TV, Kühlschrank im Regal und offener Badtür",
+          en: "Room with a double bed, desk, TV, fridge on the shelf and the bathroom door open",
+        },
+      },
+      {
+        src: "/img/zimmertypen/hotel-bad.jpg",
+        titel: { de: "Eigenes Bad", en: "Private bathroom" },
+        alt: {
+          de: "Eigenes Bad mit Duschkabine, Waschbecken und WC",
+          en: "Private bathroom with a shower cubicle, washbasin and toilet",
+        },
+      },
+      {
+        src: "/img/zimmertypen/hotel-paar.jpg",
+        titel: { de: "Ankommen", en: "Settling in" },
+        alt: {
+          de: "Zwei Gäste sitzen auf dem Bett und sehen gemeinsam auf ein Tablet",
+          en: "Two guests sitting on the bed, looking at a tablet together",
+        },
+      },
+      {
+        src: "/img/zimmertypen/hotel-arbeiten.jpg",
+        titel: { de: "Arbeiten", en: "Working" },
+        alt: {
+          de: "Gast arbeitet mit Laptop und Telefon auf dem Bett, Tageslicht vom Fenster",
+          en: "A guest working on the bed with a laptop and phone, daylight from the window",
+        },
+      },
+      {
+        src: "/img/zimmertypen/hotel-schrank.jpg",
+        titel: { de: "Schrank und TV", en: "Wardrobe and TV" },
+        alt: {
+          de: "Offener Schrank mit Kleiderbügeln, Flachbildschirm daneben, Koffer am Boden",
+          en: "Open wardrobe with hangers, a flat screen beside it and a suitcase on the floor",
+        },
+      },
+    ],
   },
   {
     id: "mini-apartment",
@@ -156,24 +306,6 @@ export const ZIMMERTYPEN = [
       de: "Smarte Wohnung mit Dusche, WC und Kitchenette.",
       en: "A smart flat with shower, toilet and kitchenette.",
     },
-    bilder: [
-      {
-        src: "/img/zimmertypen/mini-raum.jpg",
-        titel: { de: "Wohnen", en: "Living" },
-        alt: {
-          de: "Mini-Apartment mit Doppelbett, Schreibtisch, TV, Kühlschrank im Regal und offener Badtür",
-          en: "Mini-apartment with double bed, desk, TV, fridge on the shelf and the bathroom door open",
-        },
-      },
-      {
-        src: "/img/zimmertypen/mini-bad.jpg",
-        titel: { de: "Bad", en: "Bathroom" },
-        alt: {
-          de: "Bad mit Duschkabine, Waschbecken und WC, Wände in Steinoptik",
-          en: "Bathroom with shower cubicle, washbasin and toilet, stone-look walls",
-        },
-      },
-    ],
   },
   {
     id: "mehrbettzimmer",
@@ -184,40 +316,6 @@ export const ZIMMERTYPEN = [
       de: "Zimmer für drei oder vier Personen. Mit Mini-Kühlschrank, TV und WLAN.",
       en: "Rooms for three or four people; equipped with mini fridge, TV and WiFi",
     },
-    bilder: [
-      {
-        src: "/img/zimmertypen/vierbett-raum.jpg",
-        titel: { de: "Vier Betten", en: "Four beds" },
-        alt: {
-          de: "Zimmer mit Stockbett und zwei Einzelbetten, gelbe Wände, Holzboden",
-          en: "Room with a bunk bed and two single beds, yellow walls, wooden floor",
-        },
-      },
-      {
-        src: "/img/zimmertypen/vierbett-betten.jpg",
-        titel: { de: "Am Fenster", en: "By the window" },
-        alt: {
-          de: "Dieselben vier Betten vom Fenster aus, mit Nachtkästchen und Jalousie",
-          en: "The same four beds seen from the window, with bedside tables and a blind",
-        },
-      },
-      {
-        src: "/img/zimmertypen/vierbett-vorraum.jpg",
-        titel: { de: "Vorraum", en: "Entrance" },
-        alt: {
-          de: "Vorraum mit offenen Schränken, Kleiderhaken, Kühlschrank und Gläsern auf dem Tablett",
-          en: "Entrance area with open wardrobes, coat hooks, a fridge and glasses on a tray",
-        },
-      },
-      {
-        src: "/img/zimmertypen/vierbett-bad.jpg",
-        titel: { de: "Bad", en: "Bathroom" },
-        alt: {
-          de: "Bad mit WC und Waschbecken, Wände in Steinoptik",
-          en: "Bathroom with toilet and washbasin, stone-look walls",
-        },
-      },
-    ],
   },
 ];
 

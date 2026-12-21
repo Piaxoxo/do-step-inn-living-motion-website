@@ -594,3 +594,34 @@ Vergleich: identisches Verhalten, volle Breite und kein Querlauf bei 1440,
 1024, 768, 390 und 320 px, Schrift und Farbe richtig, Hero bei 0, Diashow
 läuft, Küchenfotos laden, Film spult, Theme-Kopf ausgeblendet, keine
 JS-Fehler.
+
+## Nachtrag 10 — Fotos an den Zimmertypen (21.12.2026)
+
+Die Zimmertypen waren reine Textkarten. Sie tragen jetzt ein optionales Feld
+`bilder`, das als Raster in der Karte erscheint — nach demselben Muster wie
+die Ausstattungsbilder: Rahmen im Seitenverhältnis 3:2, Bild deckend,
+Beschriftung im Verlauf darauf. Karten ohne Fotos bleiben unverändert.
+
+**Zuordnung, wie vom Betreiber bestimmt:** Die Aufnahmen kamen in Stapeln,
+beschriftet nach Belegung („4 Bett", „5 Bett", „Apartmentzimmer 3 Personen",
+„Apartmentzimmer 4 Personen", „DZ Mini-Apartment", „Hotel"). Diese
+Beschriftungen sind nicht die Zimmertypen der Seite. Verteilt wird auf genau
+drei Typen:
+
+- **Apartmentzimmer** (geteiltes Bad) — die Mehrbettaufnahmen, dazu Vorraum,
+  Dusche und WC der geteilten Anlage.
+- **Apartmentzimmer mit Hochbett** — die Hochbettaufnahmen aus beiden Stapeln,
+  dazu Dusche und WC.
+- **Hotelzimmer** (eigenes Bad) — die acht Hotelaufnahmen und das
+  Doppelzimmer mit eigenem Bad aus dem Stapel „DZ Mini-Apartment".
+
+**Mini-Apartment und „Zimmer für 3 oder 4 Personen" bleiben ohne Fotos.** Der
+Betreiber hat ausdrücklich gesagt, dass keine der Aufnahmen ein Mini-Apartment
+zeigt.
+
+Jede Karte trägt sechs Bilder. Die übrigen Aufnahmen liegen unter
+`assets/fotos-zimmer-neu` — darunter zwei Küchenbilder aus dem Hochbett-Stapel,
+die eine Gemeinschaftsküche zeigen und deshalb in keine Zimmerkarte gehören.
+
+Regel: Die Stapelbeschriftung des Betreibers beschreibt die Belegung, nicht den
+Zimmertyp. Bei neuen Fotos erst zuordnen lassen, dann einbauen.
