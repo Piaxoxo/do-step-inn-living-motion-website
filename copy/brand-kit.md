@@ -652,5 +652,17 @@ erscheinen gross über der Seite. Die Bildunterschriften sind dort entfallen.
 Die Alternativtexte bleiben im Code — sie sind nicht sichtbar, aber sie sind
 das, was Screenreader vorlesen und was Suchmaschinen lesen.
 
-Nicht umgestellt sind die Zimmerschau und die InnSider-Galerie: dort stehen
-die Bildunterschriften weiter, und angeklickt werden kann nicht.
+**Nachgezogen:** Die Zimmerschau und die InnSider-Galerie sind jetzt ebenfalls
+anklickbar. Ihre Bildunterschriften bleiben, weil sie dort Inhalt tragen (bei
+den Speisen: welcher Gang zu sehen ist); die Unterschriften sind nur dort
+entfallen, wo ausdrücklich danach gefragt wurde.
+
+Die Lightbox steckt dafür in einem eigenen Haken (`useLichtkasten`), nicht in
+einer gemeinsamen Komponente: Die vier Galerien hängen an verschiedenen
+Effekten — Kippen, Parallaxe, waagrechte Bühne — und vertragen keinen
+gemeinsamen Rahmen. Geteilt wird die Logik, nicht das Markup.
+
+Wo die Galerie ihren eigenen Rahmen behält, sitzt der Knopf **innerhalb** der
+`figure`, um das Bild herum. So bleibt die `figcaption` gültiges HTML und die
+Effekte bleiben an der `figure`. Die Beschriftung bekommt `pointer-events:
+none`, sonst würde sie Klicks auf ihrem Streifen schlucken.

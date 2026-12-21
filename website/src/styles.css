@@ -2105,6 +2105,23 @@ section[id] {
   hyphens: auto;
 }
 
+/* Knopf um ein Bild, dort wo die Galerie ihren eigenen Rahmen behaelt: ohne
+   Knopf waere das Bild mit der Tastatur nicht erreichbar. */
+.bildknopf {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  appearance: none;
+  cursor: zoom-in;
+}
+
+/* Die Beschriftung liegt ueber dem Knopf -- Klicks sollen trotzdem ankommen. */
+.zimmerschau__bild figcaption,
+.galerie__bild figcaption { pointer-events: none; }
+
 /* === Lichtkasten ========================================================== */
 
 /* Liegt per Portal direkt unter #root, nicht in der Karte: die Karten werden

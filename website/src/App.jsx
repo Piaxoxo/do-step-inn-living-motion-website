@@ -3,6 +3,7 @@ import { initMotion, scrolleZu } from "./motion.js";
 import Preisrechner from "./components/Preisrechner.jsx";
 import Diashow from "./components/Diashow.jsx";
 import Bildergruppe from "./components/Bildergruppe.jsx";
+import { knopfTitel, useLichtkasten } from "./components/lichtkasten.jsx";
 import { SpracheContext, t as uebersetze, UI } from "./i18n.js";
 import { useRoute } from "./router.js";
 import { Link } from "./components/Link.jsx";
@@ -164,6 +165,11 @@ export default function App() {
     document.documentElement.lang = sprache;
   }, [sprache]);
 
+  // Die beiden Galerien behalten ihr eigenes Markup (Kippen, Parallaxe,
+  // waagrechte Buehne) und teilen sich nur den Lichtkasten.
+  const zimmerSchau = useLichtkasten(ZIMMER_BILDER);
+  const innsiderSchau = useLichtkasten(INNSIDER.bilder);
+
   return (
     <SpracheContext.Provider value={sprache}>
       <div className="loader" data-loader aria-hidden="true">
@@ -283,11 +289,15 @@ export default function App() {
           <div className="zimmerschau" data-reveal>
             {ZIMMER_BILDER.map((b, i) => (
               <figure className="zimmerschau__bild" key={b.src} data-tiefe={String((i % 3) + 1)} data-kippen="5">
-                <img src={b.src} alt={t(b.alt)} loading="lazy" />
+                <button type="button" className="bildknopf" onClick={() => zimmerSchau.oeffnen(i)}
+                        aria-label={knopfTitel(t, b)}>
+                  <img src={b.src} alt={t(b.alt)} loading="lazy" draggable="false" />
+                </button>
                 <figcaption>{t(b.titel)}</figcaption>
               </figure>
             ))}
           </div>
+          {zimmerSchau.lichtkasten}
           <p className="zimmerschau__hinweis">{t(ZIMMER_BILDER_HINWEIS)}</p>
 
           <div className="typen__grid">
@@ -375,12 +385,16 @@ export default function App() {
             <div className="galerie" data-galerie>
               {INNSIDER.bilder.map((b, i) => (
                 <figure className="galerie__bild" key={b.src} data-tiefe={String((i % 3) + 1)}>
-                  <img src={b.src} alt={t(b.alt)} loading="lazy" />
+                  <button type="button" className="bildknopf" onClick={() => innsiderSchau.oeffnen(i)}
+                          aria-label={knopfTitel(t, b)}>
+                    <img src={b.src} alt={t(b.alt)} loading="lazy" draggable="false" />
+                  </button>
                   <figcaption>{t(b.titel)}</figcaption>
                 </figure>
               ))}
             </div>
           </div>
+          {innsiderSchau.lichtkasten}
         </section>
 
         <section id="firmen" className="business">
